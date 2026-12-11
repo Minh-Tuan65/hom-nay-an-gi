@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hôm Nay Ăn Gì? - Gợi ý ăn uống Hà Nội</title>
+    
+    <!-- PWA & Mobile Home Screen Optimization -->
+    <meta name="theme-color" content="#D95D39">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hôm Nay Ăn Gì?">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Ứng dụng chọn quán ăn, cafe ngẫu nhiên tại Hà Nội theo tâm trạng, thời tiết và ngân sách.">
+
+    <!-- Inline SVG App Icon & Manifest via Data URI -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D95D39'/%3E%3Ccircle cx='256' cy='272' r='145' fill='%23FFFBF5'/%3E%3Cpath d='M130 272c0 69.6 56.4 126 126 126s126-56.4 126-126H130z' fill='%23F59E0B'/%3E%3Cpath d='M195 140c0-25 18-35 18-60M256 125c0-25 18-35 18-60M317 140c0-25 18-35 18-60' stroke='%23FFFBF5' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D95D39'/%3E%3Ccircle cx='256' cy='272' r='145' fill='%23FFFBF5'/%3E%3Cpath d='M130 272c0 69.6 56.4 126 126 126s126-56.4 126-126H130z' fill='%23F59E0B'/%3E%3Cpath d='M195 140c0-25 18-35 18-60M256 125c0-25 18-35 18-60M317 140c0-25 18-35 18-60' stroke='%23FFFBF5' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="manifest" id="pwa-manifest">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFBF5',
+                        terracotta: {
+                            50: '#FDF4F1',
+                            100: '#FCE6DF',
+                            500: '#E26D4B',
+                            600: '#D95D39',
+                            700: '#B84726',
+                        },
+                        espresso: '#2D2420',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(217, 93, 57, 0.08), 0 8px 10px -6px rgba(45, 36, 32, 0.04)',
+                        'glow': '0 10px 30px -5px rgba(217, 93, 57, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn & cảm giác chạm mượt mà trên Mobile */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #F3ECE1;
+            color: #2D2420;
+            font-family: 'Inter', sans-serif;
+            overscroll-behavior-y: none;
+        }
+        /* Ẩn scrollbar cho thanh filter ngang nhưng vẫn cuộn được */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Hiệu ứng bung thẻ kết quả */
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            70% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Hiệu ứng rung nhẹ khi đang xáo trộn */
+        @keyframes shufflePulse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .animate-shuffle {
+            animation: shufflePulse 0.14s infinite ease-in-out;
+        }
+        /* Safe area padding cho iPhone có tai thỏ / thanh home */
+        .pb-safe {
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        }
+        .nav-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+    <!-- Khung ứng dụng chính Mobile-first (max-w-md trên desktop) -->
+    <div id="app" class="w-full max-w-md bg-cream min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden">
+        
+        <!-- Header cố định trên cùng -->
+        <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-orange-100 px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-terracotta-500 to-terracotta-700 flex items-center justify-center text-white shadow-md">
+                    <!-- Icon bát mì / ẩm thực -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 11h18M4 11a8 8 0 0016 0M9 20h6m-3-3v3M8 6c0-1.5 1-2 1-3.5M12 5c0-1.5 1-2 1-3.5M16 6c0-1.5 1-2 1-3.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight text-espresso leading-tight">Hôm Nay Ăn Gì?</h1>
+                    <p class="text-xs font-medium text-stone-500 flex items-center gap-1">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Thổ địa Hà Nội • <span id="header-count">10</span> quán
+                    </p>
+                </div>
+            </div>
+
+            <!-- Nút reset nhanh bộ lọc hoặc badge trạng thái -->
+            <button onclick="resetAllFilters()" id="btn-reset-header" class="hidden text-xs font-semibold text-terracotta-600 bg-terracotta-50 hover:bg-terracotta-100 px-3 py-2 rounded-xl transition active:scale-95">
+                Xóa lọc
+            </button>
+        </header>
+
+        <!-- NỘI DUNG CÁC TAB -->
+        <main class="flex-1 px-4 pt-4 pb-safe">
+
+            <!-- ==========================================
+                 TAB 1: GỢI Ý HÔM NAY (MẶC ĐỊNH)
+            =========================================== -->
+            <section id="tab-recommend" class="space-y-5">
+                
+                <!-- Khu vực Chốt Giúp Tôi (Hero Action Card) -->
+                <div class="bg-white rounded-3xl p-5 shadow-soft border border-orange-100/80 relative overflow-hidden">
+                    <!-- Họa tiết trang trí nền -->
+                    <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-orange-100/50 pointer-events-none"></div>
+                    <div class="absolute -left-6 -bottom-6 w-20 h-20 rounded-full bg-amber-100/50 pointer-events-none"></div>
+
+                    <div class="relative z-10 text-center">
+                        <span id="match-counter-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100/80 text-amber-900 mb-3">
+                            ✨ Đang có <strong id="filtered-count-text" class="text-terracotta-600">10</strong> quán khớp tiêu chí
+                        </span>
+
+                        <h2 class="text-xl font-extrabold text-espresso mb-1">Đau đầu nghĩ món?</h2>
+                        <p class="text-xs text-stone-500 mb-4">Chọn tiêu chí bên dưới rồi để vũ trụ chốt đơn giúp bạn!</p>
+
+                        <!-- Nút Chốt Giúp Tôi Siêu Nổi Bật -->
+                        <button id="btn-spin" onclick="startRandomPick()" class="w-full min-h-[54px] rounded-2xl bg-gradient-to-r from-terracotta-600 via-orange-600 to-amber-500 hover:from-terracotta-700 hover:to-orange-600 text-white font-bold text-base shadow-glow flex items-center justify-center gap-2.5 transition-all duration-200 active:scale-[0.97]">
+                            <svg id="spin-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3"/>
+                            </svg>
+                            <span id="btn-spin-text">CHỐT GIÚP TÔI!</span>
+                        </button>
+                    </div>
+
+                    <!-- Khung hiển thị hiệu ứng xáo trộn & Kết quả quay -->
+                    <div id="result-container" class="hidden mt-5 pt-5 border-t border-dashed border-orange-200">
+                        <!-- Trạng thái đang quay (Shuffling) -->
+                        <div id="shuffling-box" class="hidden bg-orange-50/90 rounded-2xl p-5 text-center border border-orange-200 animate-shuffle">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-terracotta-600 mb-1">Đang lướt chọn quán ngon...</p>
+                            <div id="shuffling-name" class="text-lg font-extrabold text-espresso truncate">Bún Chả Hàng Quạt</div>
+                            <div id="shuffling-dish" class="text-xs text-stone-500 mt-0.5 truncate">Bún chả que tre</div>
+                        </div>
+
+                        <!-- Kết quả chốt đơn thành công -->
+                        <div id="winner-card" class="hidden animate-pop-in">
+                            <!-- Nội dung thẻ kết quả sẽ được render bằng JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khu vực Bộ Lọc Thông Minh (Multi-filter) -->
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-orange-100/80 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-espresso flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"/>
+                            </svg>
+                            Bộ lọc thông minh
+                        </h3>
+                        <button onclick="resetAllFilters()" class="text-xs font-medium text-stone-400 hover:text-terracotta-600 transition">
+                            Đặt lại tất cả
+                        </button>
+                    </div>
+
+                    <!-- Nhóm 1: Mức giá -->
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-500 mb-2">💰 Mức giá</label>
+                        <div class="flex flex-wrap gap-2" id="filter-price">
+                            <button type="button" data-group="price" data-val="<50k" onclick="toggleFilter('price', '<50k')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Dưới 50k</button>
+                            <button type="button" data-group="price" data-val="50k-150k" onclick="toggleFilter('price', '50k-150k')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">50k - 150k</button>
+                            <button type="button" data-group="price" data-val=">150k" onclick="toggleFilter('price', '>150k')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Trên 150k</button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 2: Loại hình -->
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-500 mb-2">🍜 Loại hình</label>
+                        <div class="flex flex-wrap gap-2" id="filter-category">
+                            <button type="button" data-group="category" data-val="Ăn no" onclick="toggleFilter('category', 'Ăn no')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Ăn no</button>
+                            <button type="button" data-group="category" data-val="Ăn vặt" onclick="toggleFilter('category', 'Ăn vặt')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Ăn vặt</button>
+                            <button type="button" data-group="category" data-val="Cafe" onclick="toggleFilter('category', 'Cafe')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Cafe</button>
+                            <button type="button" data-group="category" data-val="Lẩu/Nướng" onclick="toggleFilter('category', 'Lẩu/Nướng')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Lẩu/Nướng</button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 3: Thời tiết -->
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-500 mb-2">🌤️ Phù hợp thời tiết</label>
+                        <div class="flex flex-wrap gap-2" id="filter-weather">
+                            <button type="button" data-group="weather" data-val="Mọi thời tiết" onclick="toggleFilter('weather', 'Mọi thời tiết')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">Mọi thời tiết</button>
+                            <button type="button" data-group="weather" data-val="Trời lạnh" onclick="toggleFilter('weather', 'Trời lạnh')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">❄️ Trời lạnh</button>
+                            <button type="button" data-group="weather" data-val="Trời nóng" onclick="toggleFilter('weather', 'Trời nóng')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">☀️ Trời nóng</button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 4: Đi cùng -->
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-500 mb-2">👥 Đi cùng ai?</label>
+                        <div class="flex flex-wrap gap-2" id="filter-companion">
+                            <button type="button" data-group="companion" data-val="Một mình" onclick="toggleFilter('companion', 'Một mình')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">🧍 Một mình</button>
+                            <button type="button" data-group="companion" data-val="Hẹn hò" onclick="toggleFilter('companion', 'Hẹn hò')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">💑 Hẹn hò</button>
+                            <button type="button" data-group="companion" data-val="Nhóm bạn" onclick="toggleFilter('companion', 'Nhóm bạn')" class="filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition">🍻 Nhóm bạn</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 TAB 2: DANH SÁCH QUÁN & SAO LƯU
+            =========================================== -->
+            <section id="tab-list" class="hidden space-y-4">
+                
+                <!-- Thanh tìm kiếm & Lọc yêu thích -->
+                <div class="bg-white rounded-2xl p-3 shadow-soft border border-orange-100 space-y-2.5">
+                    <div class="relative">
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
+                        <input type="text" id="search-input" oninput="renderPlacesList()" placeholder="Tìm tên quán, món tủ, quận..." class="w-full min-h-[44px] pl-10 pr-4 py-2 bg-cream rounded-xl text-sm text-espresso placeholder-stone-400 border border-orange-100 focus:outline-none focus:border-terracotta-500">
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <button id="btn-fav-only" onclick="toggleFavOnly()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso flex items-center gap-1.5 transition">
+                            <span id="fav-heart-icon">🤍</span> Chỉ xem Yêu thích
+                        </button>
+
+                        <button id="btn-apply-active-filters" onclick="toggleApplyFiltersInList()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso transition">
+                            Theo bộ lọc (<span id="list-filter-badge">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danh sách thẻ quán -->
+                <div id="places-list-container" class="space-y-3">
+                    <!-- Render danh sách quán bằng JS -->
+                </div>
+
+                <!-- Khu vực Sao lưu & Khôi phục dữ liệu -->
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-orange-100 mt-6 space-y-3">
+                    <div>
+                        <h4 class="text-sm font-bold text-espresso flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
+                            </svg>
+                            Sao lưu & Đồng bộ dữ liệu
+                        </h4>
+                        <p class="text-xs text-stone-500 mt-0.5">Xuất file JSON để chuyển danh sách quán sang điện thoại mới.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="exportDataJSON()" class="min-h-[44px] px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                            </svg>
+                            Export JSON
+                        </button>
+
+                        <label class="min-h-[44px] px-3 py-2 rounded-xl bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 border border-terracotta-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                            </svg>
+                            Import JSON
+                            <input type="file" id="import-file-input" accept=".json,application/json" onchange="importDataJSON(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="pt-2 border-t border-stone-100 text-center">
+                        <button onclick="openRestoreDefaultsModal()" class="text-xs font-medium text-stone-400 hover:text-terracotta-600 underline transition">
+                            Khôi phục 10 quán mẫu Hà Nội mặc định
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 TAB 3: THÊM QUÁN MỚI
+            =========================================== -->
+            <section id="tab-add" class="hidden">
+                <form id="add-place-form" onsubmit="handleAddPlace(event)" class="bg-white rounded-3xl p-5 shadow-soft border border-orange-100 space-y-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-espresso">Thêm quán ruột mới</h2>
+                        <p class="text-xs text-stone-500">Lưu lại địa chỉ ngon để lần sau khỏi phải nghĩ!</p>
+                    </div>
+
+                    <!-- Tên quán -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Tên quán <span class="text-terracotta-600">*</span></label>
+                        <input type="text" id="input-name" required placeholder="VD: Bún Bò Huế O Xuân" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                    </div>
+
+                    <!-- Khu vực / Địa chỉ -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Khu vực / Địa chỉ <span class="text-terracotta-600">*</span></label>
+                        <input type="text" id="input-area" required placeholder="VD: Quang Trung, Hoàn Kiếm" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                    </div>
+
+                    <!-- Món tủ -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Món tủ nên thử <span class="text-terracotta-600">*</span></label>
+                        <input type="text" id="input-dish" required placeholder="VD: Bún bò giò heo chả cua" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                    </div>
+
+                    <!-- Mức giá (Radio pills) -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Mức giá trung bình</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="price" value="<50k" class="peer sr-only" checked>
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    &lt; 50k
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="price" value="50k-150k" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    50k - 150k
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="price" value=">150k" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    &gt; 150k
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Loại hình (Radio pills) -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Loại hình</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="category" value="Ăn no" class="peer sr-only" checked>
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    🍚 Ăn no
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="category" value="Ăn vặt" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    🍢 Ăn vặt
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="category" value="Cafe" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    ☕ Cafe
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="category" value="Lẩu/Nướng" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    🔥 Lẩu/Nướng
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Thời tiết -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Phù hợp thời tiết</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="weather" value="Mọi thời tiết" class="peer sr-only" checked>
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition text-center px-1">
+                                    Mọi thời tiết
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="weather" value="Trời lạnh" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    ❄️ Trời lạnh
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="weather" value="Trời nóng" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-terracotta-600 peer-checked:text-white peer-checked:border-terracotta-600 transition">
+                                    ☀️ Trời nóng
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Đi cùng (Checkbox chọn nhiều) -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Đi cùng (chọn nhiều)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="companion" value="Một mình" class="peer sr-only" checked>
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
+                                    Một mình
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="companion" value="Hẹn hò" class="peer sr-only">
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
+                                    Hẹn hò
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="checkbox" name="companion" value="Nhóm bạn" class="peer sr-only" checked>
+                                <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-orange-200 bg-cream text-xs font-semibold text-stone-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500 transition">
+                                    Nhóm bạn
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Link Google Maps (Tùy chọn) -->
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Link Google Maps <span class="font-normal text-stone-400">(Không bắt buộc)</span></label>
+                        <input type="url" id="input-maps" placeholder="Để trống sẽ tự tạo link tìm kiếm theo tên quán" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                    </div>
+
+                    <!-- Nút lưu -->
+                    <button type="submit" class="w-full min-h-[50px] rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-sm shadow-lg shadow-terracotta-600/25 transition active:scale-[0.98]">
+                        + Lưu quán vào danh sách
+                    </button>
+                </form>
+            </section>
+
+        </main>
+
+        <!-- ==========================================
+             THANH ĐIỀU HƯỚNG DƯỚI CÙNG (BOTTOM NAV)
+        =========================================== -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-orange-100 z-40 nav-safe shadow-[0_-4px_20px_rgba(45,36,32,0.05)]">
+            <div class="grid grid-cols-3 h-16">
+                <!-- Tab 1 -->
+                <button onclick="switchTab('recommend')" id="nav-recommend" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta-600 font-bold transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+                    </svg>
+                    <span class="text-[11px]">Gợi ý hôm nay</span>
+                </button>
+
+                <!-- Tab 2 -->
+                <button onclick="switchTab('list')" id="nav-list" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium hover:text-espresso transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                    </svg>
+                    <span class="text-[11px]">Danh sách quán</span>
+                </button>
+
+                <!-- Tab 3 -->
+                <button onclick="switchTab('add')" id="nav-add" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium hover:text-espresso transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="text-[11px]">Thêm quán</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==========================================
+             CUSTOM MODAL XÁC NHẬN & TOAST THÔNG BÁO
+        =========================================== -->
+        <!-- Custom Confirm Modal (Thay thế confirm() của trình duyệt) -->
+        <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-espresso/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl animate-pop-in space-y-4">
+                <div class="text-center">
+                    <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-red-50 text-red-500 mx-auto flex items-center justify-center mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+                        </svg>
+                    </div>
+                    <h3 id="modal-title" class="text-base font-extrabold text-espresso">Xác nhận xóa quán?</h3>
+                    <p id="modal-desc" class="text-xs text-stone-500 mt-1">Hành động này không thể hoàn tác.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="closeCustomModal()" class="min-h-[44px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
+                        Hủy bỏ
+                    </button>
+                    <button id="modal-confirm-btn" class="min-h-[44px] rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition">
+                        Đồng ý
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast-box" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 -translate-y-3 w-[90%] max-w-xs">
+            <div id="toast-content" class="bg-espresso text-cream text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl text-center">
+                Thông báo
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. KHỞI TẠO PWA MANIFEST ĐỘNG (DATA URI)
+         * ============================================================================
+         */
+        (function initPWAManifest() {
+            const manifestObj = {
+                name: "Hôm Nay Ăn Gì? - Gợi ý ẩm thực Hà Nội",
+                short_name: "Hôm Nay Ăn Gì?",
+                description: "Ứng dụng chọn quán ăn, cafe ngẫu nhiên tại Hà Nội",
+                start_url: "./",
+                display: "standalone",
+                background_color: "#FFFBF5",
+                theme_color: "#D95D39",
+                icons: [
+                    {
+                        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D95D39'/%3E%3Ccircle cx='256' cy='272' r='145' fill='%23FFFBF5'/%3E%3Cpath d='M130 272c0 69.6 56.4 126 126 126s126-56.4 126-126H130z' fill='%23F59E0B'/%3E%3C/svg%3E",
+                        sizes: "512x512",
+                        type: "image/svg+xml",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+            const stringManifest = JSON.stringify(manifestObj);
+            const blob = new Blob([stringManifest], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            const manifestEl = document.getElementById('pwa-manifest');
+            if (manifestEl) manifestEl.setAttribute('href', manifestURL);
+        })();
+
+        /**
+         * ============================================================================
+         * 2. DỮ LIỆU MẪU 10 QUÁN ĐẶC TRƯNG TẠI HÀ NỘI & QUẢN LÝ LOCALSTORAGE
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'hom_nay_an_gi_v1';
+
+        const DEFAULT_PLACES = [
+            {
+                id: 'hn-1',
+                name: 'Bún Chả Hàng Quạt',
+                area: '74 Hàng Quạt, Hoàn Kiếm',
+                signatureDish: 'Bún chả que tre nướng than hoa & nem cua bể',
+                price: '<50k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ch%E1%BA%A3+H%C3%A0ng+Qu%E1%BA%A1t+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-2',
+                name: 'Phở Bò Lý Quốc Sư',
+                area: '10 Lý Quốc Sư, Hoàn Kiếm',
+                signatureDish: 'Phở tái nạm gầu & quẩy giòn nóng',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+10+L%C3%BD+Qu%E1%BB%91c+S%C6%B0+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-3',
+                name: 'Lẩu Thái Bếp Thái Koh Yam',
+                area: '34A Quang Trung, Hoàn Kiếm',
+                signatureDish: 'Lẩu Thái Tomyum, Gà lạnh & Nấm hải sản chiên',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFp+Th%C3%A1i+Koh+Yam+Quang+Trung+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-4',
+                name: 'Nướng Ngói Phố Cổ',
+                area: 'Ngõ Gạch / Hàng Buồm, Hoàn Kiếm',
+                signatureDish: 'Nầm bò nướng ngói bơ tỏi & bánh mì mật ong',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C6%B0%E1%BB%9Bng+Ng%C3%B3i+H%C3%A0ng+Bu%E1%BB%93m+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-5',
+                name: 'Cơm Văn Phòng Bếp Nhà',
+                area: 'Duy Tân, Cầu Giấy',
+                signatureDish: 'Cơm sườn rim mặn ngọt, canh cua cà pháo',
+                price: '<50k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+V%C4%83n+Ph%C3%B2ng+Duy+T%C3%A2n+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-6',
+                name: 'Tranquil Books & Coffee',
+                area: '5 Nguyễn Quang Bích, Hoàn Kiếm',
+                signatureDish: 'Cold Brew cam sả & Bánh chuối nướng ấm',
+                price: '50k-150k',
+                category: 'Cafe',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tranquil+Books+%26+Coffee+Nguy%E1%BB%85n+Quang+B%C3%ADch+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-7',
+                name: 'Trà Chanh Nhà Thờ',
+                area: 'Ấu Triệu, Hoàn Kiếm',
+                signatureDish: 'Trà chanh giã tay, hướng dương & nem chua rán',
+                price: '<50k',
+                category: 'Cafe',
+                weather: 'Trời nóng',
+                companion: ['Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tr%C3%A0+Chanh+%E1%BA%A4u+Tri%E1%BB%87u+Nh%C3%A0+Th%E1%BB%9D+L%E1%BB%9Bn+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-8',
+                name: 'Bánh Mì Dân Tổ',
+                area: '32 Trần Nhật Duật, Hoàn Kiếm',
+                signatureDish: 'Bánh mì nhân thập cẩm xào pate trứng bơ đặc biệt',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+M%C3%AC+D%C3%A2n+T%E1%BB%95+Tr%E1%BA%A7n+Nh%E1%BA%ADt+Du%E1%BA%ADt+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-9',
+                name: 'Bún Đậu Mắm Tôm Ngõ Trạm',
+                area: '1B Ngõ Trạm, Hoàn Kiếm',
+                signatureDish: 'Mẹt bún đậu đầy đủ, chả cốm dẻo & lòng rán',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời nóng',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+%C4%90%E1%BA%ADu+Ng%C3%B5+Tr%E1%BA%A1m+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-10',
+                name: 'Chè Bốn Mùa Hàng Cân',
+                area: '4 Hàng Cân, Hoàn Kiếm',
+                signatureDish: 'Chè sen nhãn lồng, bánh trôi tàu & lục tào xá',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời nóng',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+B%E1%BB%91n+M%C3%B9a+4+H%C3%A0ng+C%C3%A2n+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            }
+        ];
+
+        // State toàn cục của ứng dụng
+        let places = [];
+        let activeFilters = {
+            price: [],      // Mảng các mức giá đang chọn
+            category: [],   // Mảng loại hình đang chọn
+            weather: [],    // Mảng thời tiết đang chọn
+            companion: []   // Mảng đối tượng đi cùng đang chọn
+        };
+        let listViewState = {
+            favOnly: false,
+            applySmartFilter: false
+        };
+        let isSpinning = false;
+        let currentWinnerId = null;
+
+        /**
+         * Tải dữ liệu từ LocalStorage, nếu chưa có thì khởi tạo 10 quán mẫu Hà Nội
+         */
+        function loadPlaces() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+                    savePlaces();
+                } else {
+                    const parsed = JSON.parse(raw);
+                    places = Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_PLACES));
+                }
+            } catch (err) {
+                console.error('Lỗi đọc LocalStorage:', err);
+                places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+            }
+        }
+
+        /**
+         * Lưu mảng quán vào LocalStorage
+         */
+        function savePlaces() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(places));
+                updateCounters();
+            } catch (err) {
+                showToast('⚠️ Không thể lưu dữ liệu vào bộ nhớ trình duyệt.');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 3. BỘ LỌC THÔNG MINH (MULTI-FILTER LOGIC)
+         * ============================================================================
+         */
+        function toggleFilter(group, value) {
+            const idx = activeFilters[group].indexOf(value);
+            if (idx > -1) {
+                activeFilters[group].splice(idx, 1);
+            } else {
+                activeFilters[group].push(value);
+            }
+            updateFilterChipsUI();
+            updateCounters();
+            if (listViewState.applySmartFilter) {
+                renderPlacesList();
+            }
+        }
+
+        function resetAllFilters() {
+            activeFilters = { price: [], category: [], weather: [], companion: [] };
+            updateFilterChipsUI();
+            updateCounters();
+            if (listViewState.applySmartFilter) {
+                renderPlacesList();
+            }
+            showToast('Đã đặt lại toàn bộ bộ lọc');
+        }
+
+        /**
+         * Lọc danh sách quán dựa trên các tiêu chí đã chọn
+         * - Trong cùng 1 nhóm (VD: chọn cả <50k và 50k-150k): logic OR (khớp 1 trong 2)
+         * - Giữa các nhóm khác nhau (Giá AND Loại hình AND Thời tiết AND Đi cùng): logic AND
+         */
+        function getFilteredPlaces() {
+            return places.filter(place => {
+                // 1. Lọc theo mức giá
+                if (activeFilters.price.length > 0 && !activeFilters.price.includes(place.price)) {
+                    return false;
+                }
+                // 2. Lọc theo loại hình
+                if (activeFilters.category.length > 0 && !activeFilters.category.includes(place.category)) {
+                    return false;
+                }
+                // 3. Lọc theo thời tiết (Nếu quán ghi 'Mọi thời tiết' thì luôn khớp hoặc khớp chính xác)
+                if (activeFilters.weather.length > 0) {
+                    const matchWeather = activeFilters.weather.includes(place.weather) || place.weather === 'Mọi thời tiết';
+                    if (!matchWeather) return false;
+                }
+                // 4. Lọc theo đi cùng (mảng companion của quán chứa ít nhất 1 lựa chọn)
+                if (activeFilters.companion.length > 0) {
+                    const placeCompanions = Array.isArray(place.companion) ? place.companion : [place.companion];
+                    const hasMatch = activeFilters.companion.some(c => placeCompanions.includes(c));
+                    if (!hasMatch) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateFilterChipsUI() {
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                const group = btn.dataset.group;
+                const val = btn.dataset.val;
+                const isSelected = activeFilters[group].includes(val);
+
+                if (isSelected) {
+                    btn.className = 'filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-terracotta-600 text-white border-terracotta-600 shadow-sm scale-[1.02]';
+                } else {
+                    btn.className = 'filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-cream text-stone-600 border-orange-200/80 hover:border-terracotta-400';
+                }
+            });
+        }
+
+        function updateCounters() {
+            const filtered = getFilteredPlaces();
+            const totalFiltersActive = Object.values(activeFilters).reduce((acc, arr) => acc + arr.length, 0);
+
+            document.getElementById('header-count').textContent = places.length;
+            document.getElementById('filtered-count-text').textContent = filtered.length;
+            document.getElementById('list-filter-badge').textContent = totalFiltersActive;
+
+            const resetHeaderBtn = document.getElementById('btn-reset-header');
+            if (totalFiltersActive > 0) {
+                resetHeaderBtn.classList.remove('hidden');
+            } else {
+                resetHeaderBtn.classList.add('hidden');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 4. TÍNH NĂNG "CHỐT GIÚP TÔI" (RANDOM PICKER + SHUFFLE ANIMATION)
+         * ============================================================================
+         */
+        function startRandomPick() {
+            if (isSpinning) return;
+
+            const candidates = getFilteredPlaces();
+            const resultContainer = document.getElementById('result-container');
+            const shufflingBox = document.getElementById('shuffling-box');
+            const winnerCard = document.getElementById('winner-card');
+            const spinBtn = document.getElementById('btn-spin');
+            const spinText = document.getElementById('btn-spin-text');
+            const spinIcon = document.getElementById('spin-icon');
+
+            // Trường hợp không có quán nào khớp bộ lọc
+            if (candidates.length === 0) {
+                resultContainer.classList.remove('hidden');
+                shufflingBox.classList.add('hidden');
+                winnerCard.classList.remove('hidden');
+                winnerCard.innerHTML = `
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center space-y-2.5">
+                        <div class="text-2xl">😅</div>
+                        <h4 class="text-sm font-extrabold text-espresso">Không tìm thấy quán nào khớp bộ lọc!</h4>
+                        <p class="text-xs text-stone-600">Tiêu chí hơi khắt khe rồi, thử bỏ bớt điều kiện lọc để có nhiều lựa chọn hơn nhé.</p>
+                        <button onclick="resetAllFilters()" class="min-h-[40px] px-4 py-2 rounded-xl bg-terracotta-600 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                            Nới lỏng bộ lọc ngay
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Bắt đầu hiệu ứng xáo trộn 1000ms
+            isSpinning = true;
+            spinBtn.disabled = true;
+            spinBtn.classList.add('opacity-85');
+            spinText.textContent = 'ĐANG CHỐT ĐƠN...';
+            spinIcon.classList.add('animate-spin');
+
+            resultContainer.classList.remove('hidden');
+            winnerCard.classList.add('hidden');
+            shufflingBox.classList.remove('hidden');
+
+            const shufName = document.getElementById('shuffling-name');
+            const shufDish = document.getElementById('shuffling-dish');
+
+            let tick = 0;
+            const intervalMs = 75;
+            const totalDuration = 1000;
+
+            const shuffleInterval = setInterval(() => {
+                const tempPlace = candidates[tick % candidates.length];
+                shufName.textContent = tempPlace.name;
+                shufDish.textContent = tempPlace.signatureDish;
+                tick++;
+            }, intervalMs);
+
+            setTimeout(() => {
+                clearInterval(shuffleInterval);
+                isSpinning = false;
+                spinBtn.disabled = false;
+                spinBtn.classList.remove('opacity-85');
+                spinText.textContent = 'CHỐT GIÚP TÔI!';
+                spinIcon.classList.remove('animate-spin');
+
+                // Chọn ngẫu nhiên 1 quán (tránh lặp lại quán vừa chọn nếu có > 1 lựa chọn)
+                let pool = candidates;
+                if (candidates.length > 1 && currentWinnerId) {
+                    pool = candidates.filter(p => p.id !== currentWinnerId);
+                }
+                const chosen = pool[Math.floor(Math.random() * pool.length)];
+                currentWinnerId = chosen.id;
+
+                shufflingBox.classList.add('hidden');
+                renderWinnerCard(chosen);
+                winnerCard.classList.remove('hidden');
+            }, totalDuration);
+        }
+
+        function renderWinnerCard(place) {
+            const winnerCard = document.getElementById('winner-card');
+            const companionsText = Array.isArray(place.companion) ? place.companion.join(', ') : place.companion;
+
+            winnerCard.innerHTML = `
+                <div class="bg-gradient-to-b from-terracotta-50 to-amber-50/70 rounded-2xl p-4 border-2 border-terracotta-500/30 shadow-sm text-left relative">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-terracotta-600 text-white text-[11px] font-bold">
+                            🎉 CHỐT KÈO NÀY NHÉ!
+                        </span>
+                        <button onclick="toggleFavorite('${place.id}', true)" class="w-9 h-9 rounded-xl bg-white shadow-xs border border-orange-100 flex items-center justify-center text-base active:scale-90 transition" title="Yêu thích">
+                            ${place.isFavorite ? '❤️' : '🤍'}
+                        </button>
+                    </div>
+
+                    <h3 class="text-lg font-extrabold text-espresso leading-snug">${escapeHTML(place.name)}</h3>
+                    
+                    <p class="text-xs font-medium text-stone-600 flex items-start gap-1.5 mt-1">
+                        <span class="shrink-0">📍</span>
+                        <span>${escapeHTML(place.area)}</span>
+                    </p>
+
+                    <div class="mt-2.5 p-2.5 rounded-xl bg-white/90 border border-orange-100">
+                        <span class="text-[11px] font-semibold text-stone-400 uppercase block">Món tủ nhất định phải thử</span>
+                        <span class="text-xs font-bold text-terracotta-700">🍽️ ${escapeHTML(place.signatureDish)}</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 mt-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-espresso text-[11px] font-semibold border border-orange-100">💰 ${escapeHTML(place.price)}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-espresso text-[11px] font-semibold border border-orange-100">🏷️ ${escapeHTML(place.category)}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-espresso text-[11px] font-semibold border border-orange-100">🌤️ ${escapeHTML(place.weather)}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white text-espresso text-[11px] font-semibold border border-orange-100">👥 ${escapeHTML(companionsText)}</span>
+                    </div>
+
+                    <!-- Nút hành động: Mở Google Maps & Đổi quán khác -->
+                    <div class="grid grid-cols-2 gap-2.5 mt-4">
+                        <button onclick="startRandomPick()" class="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-orange-50 text-espresso border border-orange-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                            🔄 Đổi quán khác
+                        </button>
+                        <a href="${place.mapsUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+                            🗺️ Google Maps
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 5. QUẢN LÝ DANH SÁCH QUÁN (RENDER, FAVORITE, DELETE, ADD)
+         * ============================================================================
+         */
+        function toggleFavOnly() {
+            listViewState.favOnly = !listViewState.favOnly;
+            const btn = document.getElementById('btn-fav-only');
+            const heart = document.getElementById('fav-heart-icon');
+            if (listViewState.favOnly) {
+                btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold border border-red-200 bg-red-50 text-red-600 flex items-center gap-1.5 transition';
+                heart.textContent = '❤️';
+            } else {
+                btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso flex items-center gap-1.5 transition';
+                heart.textContent = '🤍';
+            }
+            renderPlacesList();
+        }
+
+        function toggleApplyFiltersInList() {
+            listViewState.applySmartFilter = !listViewState.applySmartFilter;
+            const btn = document.getElementById('btn-apply-active-filters');
+            if (listViewState.applySmartFilter) {
+                btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold border border-terracotta-600 bg-terracotta-600 text-white transition';
+            } else {
+                btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso transition';
+            }
+            renderPlacesList();
+        }
+
+        function renderPlacesList() {
+            const container = document.getElementById('places-list-container');
+            const searchInput = document.getElementById('search-input').value.trim().toLowerCase();
+
+            let baseList = listViewState.applySmartFilter ? getFilteredPlaces() : [...places];
+
+            if (listViewState.favOnly) {
+                baseList = baseList.filter(p => p.isFavorite);
+            }
+
+            if (searchInput) {
+                baseList = baseList.filter(p =>
+                    p.name.toLowerCase().includes(searchInput) ||
+                    p.area.toLowerCase().includes(searchInput) ||
+                    p.signatureDish.toLowerCase().includes(searchInput) ||
+                    p.category.toLowerCase().includes(searchInput)
+                );
+            }
+
+            if (baseList.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border border-orange-100 space-y-2">
+                        <div class="text-3xl">🍽️</div>
+                        <h4 class="text-sm font-bold text-espresso">Chưa có quán nào phù hợp</h4>
+                        <p class="text-xs text-stone-400">Thử thay đổi từ khóa tìm kiếm hoặc thêm quán mới nhé!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = baseList.map(place => {
+                const companions = Array.isArray(place.companion) ? place.companion.join(', ') : place.companion;
+                return `
+                    <article class="bg-white rounded-2xl p-4 shadow-soft border border-orange-100/80 transition hover:border-orange-200">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-md bg-terracotta-50 text-terracotta-700 text-[10px] font-bold">${escapeHTML(place.category)}</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[10px] font-bold">${escapeHTML(place.price)}</span>
+                                </div>
+                                <h3 class="text-base font-extrabold text-espresso mt-1 leading-snug">${escapeHTML(place.name)}</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">📍 ${escapeHTML(place.area)}</p>
+                            </div>
+
+                            <!-- Nút Yêu thích & Xóa -->
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="toggleFavorite('${place.id}')" class="w-10 h-10 rounded-xl bg-cream hover:bg-orange-50 border border-orange-100 flex items-center justify-center text-base transition active:scale-90" aria-label="Yêu thích">
+                                    ${place.isFavorite ? '❤️' : '🤍'}
+                                </button>
+                                <button onclick="confirmDeletePlace('${place.id}', '${escapeHTML(place.name).replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-cream hover:bg-red-50 text-stone-400 hover:text-red-500 border border-orange-100 flex items-center justify-center transition active:scale-90" aria-label="Xóa quán">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mt-2.5 pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <div class="text-xs text-stone-600 truncate">
+                                <span class="font-semibold text-espresso">Món tủ:</span> ${escapeHTML(place.signatureDish)}
+                            </div>
+                        </div>
+
+                        <div class="mt-2.5 flex items-center justify-between gap-2">
+                            <div class="text-[11px] text-stone-400 truncate">
+                                ${escapeHTML(place.weather)} • ${escapeHTML(companions)}
+                            </div>
+                            <a href="${place.mapsUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition">
+                                🗺️ Bản đồ
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleFavorite(id, fromWinnerCard = false) {
+            const idx = places.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            places[idx].isFavorite = !places[idx].isFavorite;
+            savePlaces();
+            renderPlacesList();
+
+            if (fromWinnerCard) {
+                renderWinnerCard(places[idx]);
+            }
+            showToast(places[idx].isFavorite ? `❤️ Đã thêm "${places[idx].name}" vào Yêu thích` : `Đã bỏ yêu thích "${places[idx].name}"`);
+        }
+
+        function confirmDeletePlace(id, name) {
+            openCustomModal(
+                `Xóa quán "${name}"?`,
+                'Quán này sẽ bị xóa khỏi danh sách lưu trữ trên máy bạn.',
+                () => {
+                    places = places.filter(p => p.id !== id);
+                    savePlaces();
+                    renderPlacesList();
+                    showToast(`🗑️ Đã xóa "${name}"`);
+                }
+            );
+        }
+
+        function handleAddPlace(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('input-name').value.trim();
+            const area = document.getElementById('input-area').value.trim();
+            const signatureDish = document.getElementById('input-dish').value.trim();
+            const price = document.querySelector('input[name="price"]:checked').value;
+            const category = document.querySelector('input[name="category"]:checked').value;
+            const weather = document.querySelector('input[name="weather"]:checked').value;
+            const customMaps = document.getElementById('input-maps').value.trim();
+
+            const companionNodes = document.querySelectorAll('input[name="companion"]:checked');
+            let companions = Array.from(companionNodes).map(n => n.value);
+            if (companions.length === 0) companions = ['Một mình', 'Nhóm bạn'];
+
+            // Tự động tạo link tìm kiếm Google Maps nếu để trống
+            const mapsUrl = customMaps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + area + ' Hà Nội')}`;
+
+            const newPlace = {
+                id: 'custom-' + Date.now(),
+                name,
+                area,
+                signatureDish,
+                price,
+                category,
+                weather,
+                companion: companions,
+                mapsUrl,
+                isFavorite: false
+            };
+
+            places.unshift(newPlace);
+            savePlaces();
+            document.getElementById('add-place-form').reset();
+
+            showToast(`✅ Đã thêm "${name}" thành công!`);
+            switchTab('list');
+        }
+
+        /**
+         * ============================================================================
+         * 6. SAO LƯU & KHÔI PHỤC DỮ LIỆU (EXPORT / IMPORT JSON)
+         * ============================================================================
+         */
+        function exportDataJSON() {
+            try {
+                const dataStr = JSON.stringify(places, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const dateTag = new Date().toISOString().slice(0, 10);
+                a.href = url;
+                a.download = `hom-nay-an-gi-backup-${dateTag}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('📥 Đã tải xuống file sao lưu JSON!');
+            } catch (err) {
+                showToast('❌ Lỗi khi xuất file dữ liệu.');
+            }
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported) || imported.length === 0) {
+                        throw new Error('Dữ liệu không hợp lệ');
+                    }
+
+                    // Kiểm tra cấu trúc cơ bản của từng item
+                    const validItems = imported.filter(item => item && typeof item.name === 'string' && typeof item.area === 'string');
+                    if (validItems.length === 0) {
+                        throw new Error('Không tìm thấy thông tin quán hợp lệ');
+                    }
+
+                    // Chuẩn hóa dữ liệu trước khi lưu
+                    places = validItems.map((item, index) => ({
+                        id: item.id || `imported-${Date.now()}-${index}`,
+                        name: item.name,
+                        area: item.area,
+                        signatureDish: item.signatureDish || 'Món đặc trưng',
+                        price: ['<50k', '50k-150k', '>150k'].includes(item.price) ? item.price : '50k-150k',
+                        category: ['Ăn no', 'Ăn vặt', 'Cafe', 'Lẩu/Nướng'].includes(item.category) ? item.category : 'Ăn no',
+                        weather: ['Mọi thời tiết', 'Trời lạnh', 'Trời nóng'].includes(item.weather) ? item.weather : 'Mọi thời tiết',
+                        companion: Array.isArray(item.companion) ? item.companion : ['Nhóm bạn'],
+                        mapsUrl: item.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ' ' + item.area)}`,
+                        isFavorite: Boolean(item.isFavorite)
+                    }));
+
+                    savePlaces();
+                    renderPlacesList();
+                    showToast(`🎉 Đã khôi phục ${places.length} quán thành công!`);
+                } catch (err) {
+                    showToast('❌ File JSON không đúng định dạng!');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function openRestoreDefaultsModal() {
+            openCustomModal(
+                'Khôi phục 10 quán mẫu Hà Nội?',
+                'Danh sách hiện tại sẽ được thay thế bằng 10 quán mặc định ban đầu.',
+                () => {
+                    places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+                    savePlaces();
+                    renderPlacesList();
+                    showToast('✨ Đã khôi phục 10 quán mẫu Hà Nội!');
+                }
+            );
+        }
+
+        /**
+         * ============================================================================
+         * 7. ĐIỀU HƯỚNG TAB, MODAL & TIỆN ÍCH UI
+         * ============================================================================
+         */
+        function switchTab(tabName) {
+            const tabs = ['recommend', 'list', 'add'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const navBtn = document.getElementById(`nav-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    navBtn.classList.remove('text-stone-400', 'font-medium');
+                    navBtn.classList.add('text-terracotta-600', 'font-bold');
+                } else {
+                    section.classList.add('hidden');
+                    navBtn.classList.remove('text-terracotta-600', 'font-bold');
+                    navBtn.classList.add('text-stone-400', 'font-medium');
+                }
+            });
+
+            if (tabName === 'list') {
+                renderPlacesList();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Custom Modal Handler
+        let modalCallback = null;
+        function openCustomModal(title, desc, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            modalCallback = onConfirm;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeCustomModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            modalCallback = null;
+        }
+
+        document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+            if (typeof modalCallback === 'function') {
+                modalCallback();
+            }
+            closeCustomModal();
+        });
+
+        // Toast Notification Handler
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const content = document.getElementById('toast-content');
+            content.textContent = message;
+
+            box.classList.remove('opacity-0', '-translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-3');
+            }, 2600);
+        }
+
+        // Chống XSS khi render chuỗi người dùng nhập
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Khởi chạy ứng dụng khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPlaces();
+            updateFilterChipsUI();
+            updateCounters();
+            renderPlacesList();
+        });
+    </script>
+</body>
+</html>
