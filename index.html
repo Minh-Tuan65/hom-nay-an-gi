@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hôm Nay Ăn Gì? - Gợi ý ăn uống Hà Nội</title>
-    
+    <title>Hôm Nay Ăn Gì? - 200 Quán Ngon Hà Nội</title>
+
     <!-- PWA & Mobile Home Screen Optimization -->
     <meta name="theme-color" content="#D95D39">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Hôm Nay Ăn Gì?">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="description" content="Ứng dụng chọn quán ăn, cafe ngẫu nhiên tại Hà Nội theo tâm trạng, thời tiết và ngân sách.">
+    <meta name="description" content="Ứng dụng chọn quán ăn, quán nhỏ bản địa và cafe ngẫu nhiên tại 15 khu vực Hà Nội với 200 địa điểm đa dạng.">
 
     <!-- Inline SVG App Icon & Manifest via Data URI -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D95D39'/%3E%3Ccircle cx='256' cy='272' r='145' fill='%23FFFBF5'/%3E%3Cpath d='M130 272c0 69.6 56.4 126 126 126s126-56.4 126-126H130z' fill='%23F59E0B'/%3E%3Cpath d='M195 140c0-25 18-35 18-60M256 125c0-25 18-35 18-60M317 140c0-25 18-35 18-60' stroke='%23FFFBF5' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D95D39'/%3E%3Ccircle cx='256' cy='272' r='145' fill='%23FFFBF5'/%3E%3Cpath d='M130 272c0 69.6 56.4 126 126 126s126-56.4 126-126H130z' fill='%23F59E0B'/%3E%3Cpath d='M195 140c0-25 18-35 18-60M256 125c0-25 18-35 18-60M317 140c0-25 18-35 18-60' stroke='%23FFFBF5' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <link rel="manifest" id="pwa-manifest">
 
-    <!-- Google Fonts: Montserrat (Vietnamese support) -->
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,7 +30,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
                         cream: '#FFFBF5',
@@ -49,11 +49,10 @@
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* Tùy chỉnh thanh cuộn & cảm giác chạm mượt mà trên Mobile */
         * {
             -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
@@ -64,7 +63,6 @@
             font-family: 'Inter', sans-serif;
             overscroll-behavior-y: none;
         }
-        /* Ẩn scrollbar cho thanh filter ngang nhưng vẫn cuộn được */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -72,7 +70,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Hiệu ứng bung thẻ kết quả */
         @keyframes popIn {
             0% { transform: scale(0.92); opacity: 0; }
             70% { transform: scale(1.02); opacity: 1; }
@@ -81,7 +78,6 @@
         .animate-pop-in {
             animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        /* Hiệu ứng rung nhẹ khi đang xáo trộn */
         @keyframes shufflePulse {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-3px); }
@@ -89,86 +85,23 @@
         .animate-shuffle {
             animation: shufflePulse 0.14s infinite ease-in-out;
         }
-        /* Safe area padding cho iPhone có tai thỏ / thanh home */
         .pb-safe {
-            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+            padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
         }
         .nav-safe {
             padding-bottom: env(safe-area-inset-bottom);
-        }
-        /* Giao diện mới: chữ Việt rõ, nền dịu, thẻ bo tròn và tương tác mượt */
-        body { font-family: 'Montserrat', sans-serif; background: #f3ece1; }
-        #app { max-width: 480px; background: #faf8f4; }
-        button, input, a { -webkit-tap-highlight-color: transparent; }
-        .nav-btn { transition: color .2s ease, transform .2s ease; }
-        .nav-btn:active { transform: scale(.96); }
-        article, #tab-list > div, #tab-add form { box-shadow: 0 8px 28px rgba(42, 32, 24, .055); }
-        input:focus { box-shadow: 0 0 0 3px rgba(217, 93, 57, .12); }
-        #tab-list, #tab-add { padding-bottom: 1.5rem; }
-
-        /* Warm Minimal: nền kem ấm, cam đất và bề mặt mềm mại */
-        :root { color-scheme: light; }
-        body { font-family: 'Montserrat', sans-serif; }
-        #app { background: #faf8f4; }
-        button, input, select, textarea { font-family: inherit; }
-        .theme-toggle { box-shadow: 0 3px 10px rgba(82, 54, 35, .06); }
-
-        /* Dark mode: giữ nguyên bố cục và màu nhấn cam đất */
-        html.dark-mode { color-scheme: dark; }
-        html.dark-mode body { background: #171513 !important; color: #f5eee7; }
-        html.dark-mode #app { background: #211e1b !important; color: #f5eee7; }
-        html.dark-mode header,
-        html.dark-mode nav { background: rgba(37, 33, 29, .96) !important; border-color: #40362f !important; }
-        html.dark-mode [class~="bg-white"],
-        html.dark-mode [class*="bg-white/"],
-        html.dark-mode [class~="bg-cream"],
-        html.dark-mode [class*="bg-cream/"] { background-color: #2b2622 !important; }
-        html.dark-mode [class~="bg-stone-50"],
-        html.dark-mode [class~="bg-stone-100"],
-        html.dark-mode [class~="bg-orange-50"],
-        html.dark-mode [class~="bg-amber-50"] { background-color: #342d27 !important; }
-        html.dark-mode [class*="border-orange-"],
-        html.dark-mode [class*="border-stone-"],
-        html.dark-mode [class*="border-amber-"] { border-color: #4a3d33 !important; }
-        html.dark-mode [class~="text-espresso"],
-        html.dark-mode [class*="text-stone-600"],
-        html.dark-mode [class*="text-stone-700"],
-        html.dark-mode [class*="text-stone-800"] { color: #f3e9df !important; }
-        html.dark-mode [class*="text-stone-400"],
-        html.dark-mode [class*="text-stone-500"] { color: #b8aaa0 !important; }
-        html.dark-mode [class*="text-amber-8"],
-        html.dark-mode [class*="text-amber-9"] { color: #f4c77d !important; }
-        html.dark-mode input,
-        html.dark-mode select,
-        html.dark-mode textarea { background-color: #292420 !important; color: #f5eee7 !important; border-color: #514238 !important; }
-        html.dark-mode input::placeholder,
-        html.dark-mode textarea::placeholder { color: #a99a8e !important; }
-        html.dark-mode article,
-        html.dark-mode #tab-recommend .rounded-3xl,
-        html.dark-mode #tab-list .rounded-2xl,
-        html.dark-mode #tab-add form { box-shadow: 0 8px 28px rgba(0, 0, 0, .18); }
-        html.dark-mode #custom-modal > div { background: #2b2622 !important; }
-        html.dark-mode #custom-modal .bg-stone-100 { background: #403830 !important; color: #f3e9df !important; }
-        html.dark-mode #toast-content { background: #f3e9df !important; color: #29231f !important; }
-        html.dark-mode .theme-toggle { background: #3b3028 !important; color: #ffd18a !important; border-color: #66503e !important; }
-        html.dark-mode .filter-chip:not(.bg-terracotta-600) { background-color: #342d27 !important; color: #e9ddd2 !important; border-color: #514238 !important; }
-        html.dark-mode a.bg-emerald-50 { background: #173b31 !important; color: #9ce2c5 !important; }
-        html.dark-mode .bg-gradient-to-r { filter: saturate(.9) brightness(.92); }
-        @media (prefers-reduced-motion: no-preference) {
-            #app, #app * { transition-property: background-color, border-color, color, box-shadow, opacity, transform; transition-duration: .18s; }
         }
     </style>
 </head>
 <body class="min-h-screen flex justify-center">
 
-    <!-- Khung ứng dụng chính Mobile-first (max-w-md trên desktop) -->
+    <!-- Khung ứng dụng chính Mobile-first -->
     <div id="app" class="w-full max-w-md bg-cream min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden">
-        
+
         <!-- Header cố định trên cùng -->
         <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-orange-100 px-5 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-terracotta-500 to-terracotta-700 flex items-center justify-center text-white shadow-md">
-                    <!-- Icon bát mì / ẩm thực -->
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 11h18M4 11a8 8 0 0016 0M9 20h6m-3-3v3M8 6c0-1.5 1-2 1-3.5M12 5c0-1.5 1-2 1-3.5M16 6c0-1.5 1-2 1-3.5"/>
                     </svg>
@@ -177,22 +110,14 @@
                     <h1 class="text-lg font-extrabold tracking-tight text-espresso leading-tight">Hôm Nay Ăn Gì?</h1>
                     <p class="text-xs font-medium text-stone-500 flex items-center gap-1">
                         <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        Thổ địa Hà Nội • <span id="header-count">100</span> quán
+                        Thổ địa Hà Nội • <span id="header-count">200</span> quán
                     </p>
                 </div>
             </div>
 
-            <!-- Điều khiển giao diện và reset bộ lọc -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="Bật chế độ tối" title="Bật chế độ tối" class="theme-toggle min-h-[40px] min-w-[40px] rounded-xl border border-orange-200 bg-white text-espresso flex items-center justify-center transition active:scale-95">
-                    <svg id="theme-toggle-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 018.5 3.5a8.5 8.5 0 1012 12z"/>
-                    </svg>
-                </button>
-                <button onclick="resetAllFilters()" id="btn-reset-header" class="hidden text-xs font-semibold text-terracotta-600 bg-terracotta-50 hover:bg-terracotta-100 px-3 py-2 rounded-xl transition active:scale-95">
-                    Xóa lọc
-                </button>
-            </div>
+            <button onclick="resetAllFilters()" id="btn-reset-header" class="hidden text-xs font-semibold text-terracotta-600 bg-terracotta-50 hover:bg-terracotta-100 px-3 py-2 rounded-xl transition active:scale-95">
+                Xóa lọc
+            </button>
         </header>
 
         <!-- NỘI DUNG CÁC TAB -->
@@ -202,22 +127,20 @@
                  TAB 1: GỢI Ý HÔM NAY (MẶC ĐỊNH)
             =========================================== -->
             <section id="tab-recommend" class="space-y-5">
-                
-                <!-- Khu vực Chốt Giúp Tôi (Hero Action Card) -->
+
+                <!-- Khu vực Chốt Giúp Tôi -->
                 <div class="bg-white rounded-3xl p-5 shadow-soft border border-orange-100/80 relative overflow-hidden">
-                    <!-- Họa tiết trang trí nền -->
                     <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-orange-100/50 pointer-events-none"></div>
                     <div class="absolute -left-6 -bottom-6 w-20 h-20 rounded-full bg-amber-100/50 pointer-events-none"></div>
 
                     <div class="relative z-10 text-center">
                         <span id="match-counter-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100/80 text-amber-900 mb-3">
-                            ✨ Đang có <strong id="filtered-count-text" class="text-terracotta-600">10</strong> quán khớp tiêu chí
+                            ✨ Đang có <strong id="filtered-count-text" class="text-terracotta-600">200</strong> quán khớp tiêu chí
                         </span>
 
                         <h2 class="text-xl font-extrabold text-espresso mb-1">Đau đầu nghĩ món?</h2>
-                        <p class="text-xs text-stone-500 mb-4">Chọn tiêu chí bên dưới rồi để vũ trụ chốt đơn giúp bạn!</p>
+                        <p class="text-xs text-stone-500 mb-4">200 quán từ ngõ nhỏ bản địa đến phố lớn, đủ bữa sáng – trưa – tối – khuya!</p>
 
-                        <!-- Nút Chốt Giúp Tôi Siêu Nổi Bật -->
                         <button id="btn-spin" onclick="startRandomPick()" class="w-full min-h-[54px] rounded-2xl bg-gradient-to-r from-terracotta-600 via-orange-600 to-amber-500 hover:from-terracotta-700 hover:to-orange-600 text-white font-bold text-base shadow-glow flex items-center justify-center gap-2.5 transition-all duration-200 active:scale-[0.97]">
                             <svg id="spin-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3"/>
@@ -228,21 +151,17 @@
 
                     <!-- Khung hiển thị hiệu ứng xáo trộn & Kết quả quay -->
                     <div id="result-container" class="hidden mt-5 pt-5 border-t border-dashed border-orange-200">
-                        <!-- Trạng thái đang quay (Shuffling) -->
                         <div id="shuffling-box" class="hidden bg-orange-50/90 rounded-2xl p-5 text-center border border-orange-200 animate-shuffle">
                             <p class="text-xs font-semibold uppercase tracking-wider text-terracotta-600 mb-1">Đang lướt chọn quán ngon...</p>
                             <div id="shuffling-name" class="text-lg font-extrabold text-espresso truncate">Bún Chả Hàng Quạt</div>
                             <div id="shuffling-dish" class="text-xs text-stone-500 mt-0.5 truncate">Bún chả que tre</div>
                         </div>
 
-                        <!-- Kết quả chốt đơn thành công -->
-                        <div id="winner-card" class="hidden animate-pop-in">
-                            <!-- Nội dung thẻ kết quả sẽ được render bằng JS -->
-                        </div>
+                        <div id="winner-card" class="hidden animate-pop-in"></div>
                     </div>
                 </div>
 
-                <!-- Khu vực Bộ Lọc Thông Minh (Multi-filter) -->
+                <!-- Khu vực Bộ Lọc Thông Minh -->
                 <div class="bg-white rounded-3xl p-4 shadow-soft border border-orange-100/80 space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-espresso flex items-center gap-1.5">
@@ -297,75 +216,108 @@
                         </div>
                     </div>
 
-                    <!-- Nhóm 5: Quận nội thành (7 quận - mỗi quận 9 quán) -->
+                    <!-- Nhóm 5: Khu vực / Quận & Huyện Hà Nội -->
                     <div>
-                        <label class="block text-xs font-semibold text-stone-500 mb-2">📍 Quận nội thành (9 quán/quận)</label>
-                        <div class="flex flex-wrap gap-2" id="filter-district">
-                            <button type="button" data-group="district" data-val="Hoàn Kiếm" onclick="toggleFilter('district', 'Hoàn Kiếm')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Hoàn Kiếm</button>
-                            <button type="button" data-group="district" data-val="Ba Đình" onclick="toggleFilter('district', 'Ba Đình')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Ba Đình</button>
-                            <button type="button" data-group="district" data-val="Đống Đa" onclick="toggleFilter('district', 'Đống Đa')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Đống Đa</button>
-                            <button type="button" data-group="district" data-val="Hai Bà Trưng" onclick="toggleFilter('district', 'Hai Bà Trưng')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Hai Bà Trưng</button>
-                            <button type="button" data-group="district" data-val="Cầu Giấy" onclick="toggleFilter('district', 'Cầu Giấy')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Cầu Giấy</button>
-                            <button type="button" data-group="district" data-val="Tây Hồ" onclick="toggleFilter('district', 'Tây Hồ')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Tây Hồ</button>
-                            <button type="button" data-group="district" data-val="Thanh Xuân" onclick="toggleFilter('district', 'Thanh Xuân')" class="filter-chip min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Thanh Xuân</button>
+                        <label class="block text-xs font-semibold text-stone-500 mb-2">📍 Khu vực Hà Nội (15 khu vực)</label>
+                        <div class="flex flex-wrap gap-1.5" id="filter-district">
+                            <button type="button" data-group="district" data-val="Hoàn Kiếm" onclick="toggleFilter('district', 'Hoàn Kiếm')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Hoàn Kiếm</button>
+                            <button type="button" data-group="district" data-val="Ba Đình" onclick="toggleFilter('district', 'Ba Đình')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Ba Đình</button>
+                            <button type="button" data-group="district" data-val="Đống Đa" onclick="toggleFilter('district', 'Đống Đa')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Đống Đa</button>
+                            <button type="button" data-group="district" data-val="Hai Bà Trưng" onclick="toggleFilter('district', 'Hai Bà Trưng')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Hai Bà Trưng</button>
+                            <button type="button" data-group="district" data-val="Cầu Giấy" onclick="toggleFilter('district', 'Cầu Giấy')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Cầu Giấy</button>
+                            <button type="button" data-group="district" data-val="Tây Hồ" onclick="toggleFilter('district', 'Tây Hồ')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Tây Hồ</button>
+                            <button type="button" data-group="district" data-val="Thanh Xuân" onclick="toggleFilter('district', 'Thanh Xuân')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Thanh Xuân</button>
+                            <button type="button" data-group="district" data-val="Long Biên" onclick="toggleFilter('district', 'Long Biên')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Long Biên</button>
+                            <button type="button" data-group="district" data-val="Hà Đông" onclick="toggleFilter('district', 'Hà Đông')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Hà Đông</button>
+                            <button type="button" data-group="district" data-val="Nam Từ Liêm" onclick="toggleFilter('district', 'Nam Từ Liêm')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Nam Từ Liêm</button>
+                            <button type="button" data-group="district" data-val="Bắc Từ Liêm" onclick="toggleFilter('district', 'Bắc Từ Liêm')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Bắc Từ Liêm</button>
+                            <button type="button" data-group="district" data-val="Hoàng Mai" onclick="toggleFilter('district', 'Hoàng Mai')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Hoàng Mai</button>
+                            <button type="button" data-group="district" data-val="Gia Lâm" onclick="toggleFilter('district', 'Gia Lâm')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Gia Lâm</button>
+                            <button type="button" data-group="district" data-val="Đông Anh" onclick="toggleFilter('district', 'Đông Anh')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Đông Anh</button>
+                            <button type="button" data-group="district" data-val="Thanh Trì" onclick="toggleFilter('district', 'Thanh Trì')" class="filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition">Thanh Trì</button>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- ==========================================
-                 TAB 2: DANH SÁCH QUÁN (PHẦN BỊ THIẾU Ở BẢN CŨ)
+                 TAB 2: DANH SÁCH QUÁN
             =========================================== -->
             <section id="tab-list" class="hidden space-y-4">
-                <div class="rounded-3xl p-5 text-white shadow-lg" style="background:linear-gradient(135deg,#9f3f2b,#e16b42 60%,#f3a34b)">
-                    <p class="text-xs font-semibold text-white/80 tracking-wide uppercase">Khám phá Hà Nội</p>
-                    <h2 class="text-xl font-extrabold mt-1">Danh sách quán ăn</h2>
-                    <p class="text-xs text-white/85 mt-1">Tìm nhanh, lưu yêu thích và mở chỉ đường.</p>
-                    <div class="mt-4 flex items-end gap-2"><strong id="list-total-count" class="text-3xl font-extrabold">100</strong><span class="text-xs text-white/85 pb-1">địa điểm trong danh sách</span></div>
-                </div>
-                <div class="bg-white rounded-2xl p-3 border border-orange-100 space-y-3">
+                <!-- Thanh tìm kiếm & bộ lọc nhanh -->
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-orange-100/80 space-y-3">
                     <div class="relative">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2">🔎</span>
-                        <input id="search-input" type="search" oninput="renderPlacesList()" placeholder="Tìm tên quán, món ăn, khu vực..." class="w-full min-h-[46px] pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm outline-none focus:border-orange-400">
+                        <input type="text" id="search-input" oninput="renderPlacesList()" placeholder="Tìm tên quán, món tủ, ngõ/phố, khu vực..." class="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-cream rounded-2xl text-sm border border-orange-200/80 focus:outline-none focus:border-terracotta-600">
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                        </svg>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button id="btn-fav-only" onclick="toggleFavOnly()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso flex items-center gap-1.5 transition"><span id="fav-heart-icon">🤍</span> Chỉ xem yêu thích</button>
-                        <button id="btn-apply-active-filters" onclick="toggleApplyFiltersInList()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso transition">Áp dụng bộ lọc</button>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btn-fav-only" onclick="toggleFavOnly()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso flex items-center gap-1.5 transition">
+                            <span id="fav-heart-icon">🤍</span>
+                            <span>Yêu thích</span>
+                        </button>
+
+                        <button type="button" id="btn-apply-active-filters" onclick="toggleApplyFiltersInList()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-orange-200 bg-cream text-espresso transition">
+                            Áp dụng bộ lọc (<span id="list-filter-badge">0</span>)
+                        </button>
                     </div>
-                    <div class="flex items-center justify-between gap-2 text-[11px] text-stone-400"><span>Mẹo: bấm trái tim để lưu quán; nút bản đồ mở Google Maps.</span><span class="shrink-0 rounded-full bg-orange-50 px-2 py-1">Đang bật <b id="list-filter-badge">0</b> bộ lọc</span></div>
                 </div>
-                <div id="places-list-container" class="space-y-3" aria-live="polite"></div>
+
+                <!-- Danh sách thẻ quán -->
+                <div id="places-list-container" class="space-y-3"></div>
+
+                <!-- Sao lưu & khôi phục dữ liệu JSON -->
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-orange-100/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xs font-extrabold text-espresso uppercase tracking-wider">Sao lưu &amp; Khôi phục</h3>
+                            <p class="text-[11px] text-stone-500">Lưu file JSON cá nhân hoặc nạp lại 200 quán gốc</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="exportDataJSON()" class="min-h-[42px] px-3 py-2 rounded-xl bg-cream hover:bg-orange-50 border border-orange-200 text-xs font-bold text-espresso transition active:scale-95">
+                            📥 Xuất JSON
+                        </button>
+                        <label class="min-h-[42px] px-3 py-2 rounded-xl bg-cream hover:bg-orange-50 border border-orange-200 text-xs font-bold text-espresso flex items-center justify-center cursor-pointer transition active:scale-95">
+                            📤 Nhập JSON
+                            <input type="file" id="import-json-input" accept="application/json,.json" onchange="importDataJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div class="pt-2 border-t border-stone-100 text-center">
+                        <button type="button" onclick="openRestoreDefaultsModal()" class="text-xs font-semibold text-terracotta-600 hover:text-terracotta-700 underline transition">
+                            Khôi phục 200 quán mẫu Hà Nội mặc định
+                        </button>
+                    </div>
+                </div>
             </section>
 
             <!-- ==========================================
                  TAB 3: THÊM QUÁN MỚI
             =========================================== -->
-            <section id="tab-add" class="hidden">
+            <section id="tab-add" class="hidden space-y-4">
                 <form id="add-place-form" onsubmit="handleAddPlace(event)" class="bg-white rounded-3xl p-5 shadow-soft border border-orange-100 space-y-4">
                     <div>
                         <h2 class="text-lg font-extrabold text-espresso">Thêm quán ruột mới</h2>
-                        <p class="text-xs text-stone-500">Lưu lại địa chỉ ngon để lần sau khỏi phải nghĩ!</p>
+                        <p class="text-xs text-stone-500">Lưu lại quán vỉa hè, quán ngõ hay quán ăn yêu thích của bạn!</p>
                     </div>
 
-                    <!-- Tên quán -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Tên quán <span class="text-terracotta-600">*</span></label>
-                        <input type="text" id="input-name" required placeholder="VD: Bún Bò Huế O Xuân" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                        <input type="text" id="input-name" required placeholder="VD: Bún Riêu Ngõ Gạch" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
                     </div>
 
-                    <!-- Khu vực / Địa chỉ -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Khu vực / Địa chỉ <span class="text-terracotta-600">*</span></label>
-                        <input type="text" id="input-area" required placeholder="VD: Quang Trung, Hoàn Kiếm" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                        <input type="text" id="input-area" required placeholder="VD: Ngõ Gạch, Hoàn Kiếm hoặc Văn Quán, Hà Đông" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
                     </div>
 
-                    <!-- Món tủ -->
                     <div>
-                        <label class="block text-xs font-bold text-espresso mb-1.5">Món tủ nên thử <span class="text-terracotta-600">*</span></label>
-                        <input type="text" id="input-dish" required placeholder="VD: Bún bò giò heo chả cua" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
+                        <label class="block text-xs font-bold text-espresso mb-1.5">Món tủ &amp; ghi chú <span class="text-terracotta-600">*</span></label>
+                        <input type="text" id="input-dish" required placeholder="VD: Bún riêu cua đồng đậu mơ • Quán nhỏ bản địa" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
                     </div>
 
-                    <!-- Mức giá (Radio pills) -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Mức giá trung bình</label>
                         <div class="grid grid-cols-3 gap-2">
@@ -390,7 +342,6 @@
                         </div>
                     </div>
 
-                    <!-- Loại hình (Radio pills) -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Loại hình</label>
                         <div class="grid grid-cols-2 gap-2">
@@ -421,7 +372,6 @@
                         </div>
                     </div>
 
-                    <!-- Thời tiết -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Phù hợp thời tiết</label>
                         <div class="grid grid-cols-3 gap-2">
@@ -446,7 +396,6 @@
                         </div>
                     </div>
 
-                    <!-- Đi cùng (Checkbox chọn nhiều) -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Đi cùng (chọn nhiều)</label>
                         <div class="grid grid-cols-3 gap-2">
@@ -471,16 +420,20 @@
                         </div>
                     </div>
 
-                    <!-- Link Google Maps (Tùy chọn) -->
                     <div>
                         <label class="block text-xs font-bold text-espresso mb-1.5">Link Google Maps <span class="font-normal text-stone-400">(Không bắt buộc)</span></label>
                         <input type="url" id="input-maps" placeholder="Để trống sẽ tự tạo link tìm kiếm theo tên quán" class="w-full min-h-[44px] px-3.5 py-2.5 bg-cream rounded-xl text-sm border border-orange-200 focus:outline-none focus:border-terracotta-600">
                     </div>
-                    <div class="pt-2 border-t border-stone-100 text-center">
-                        <button onclick="openRestoreDefaultsModal()" class="text-xs font-medium text-stone-400 hover:text-terracotta-600 underline transition">
-                            Khôi phục 100 quán mẫu Hà Nội
-                        </button>
-                    </div>
+
+                    <button type="submit" class="w-full min-h-[48px] rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-sm shadow-md transition active:scale-[0.98]">
+                        + Lưu quán vào danh sách
+                    </button>
+                </form>
+
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-orange-100/80 text-center">
+                    <button type="button" onclick="openRestoreDefaultsModal()" class="text-xs font-semibold text-stone-500 hover:text-terracotta-600 underline transition">
+                        Khôi phục 200 quán mẫu Hà Nội mặc định
+                    </button>
                 </div>
             </section>
 
@@ -491,24 +444,21 @@
         =========================================== -->
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-orange-100 z-40 nav-safe shadow-[0_-4px_20px_rgba(45,36,32,0.05)]">
             <div class="grid grid-cols-3 h-16">
-                <!-- Tab 1 -->
-                <button onclick="switchTab('recommend')" id="nav-recommend" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta-600 font-bold transition">
+                <button type="button" onclick="switchTab('recommend')" id="nav-recommend" class="nav-btn flex flex-col items-center justify-center gap-1 text-terracotta-600 font-bold transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
                     </svg>
                     <span class="text-[11px]">Gợi ý hôm nay</span>
                 </button>
 
-                <!-- Tab 2 -->
-                <button onclick="switchTab('list')" id="nav-list" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium hover:text-espresso transition">
+                <button type="button" onclick="switchTab('list')" id="nav-list" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium hover:text-espresso transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
                     </svg>
                     <span class="text-[11px]">Danh sách quán</span>
                 </button>
 
-                <!-- Tab 3 -->
-                <button onclick="switchTab('add')" id="nav-add" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium hover:text-espresso transition">
+                <button type="button" onclick="switchTab('add')" id="nav-add" class="nav-btn flex flex-col items-center justify-center gap-1 text-stone-400 font-medium hover:text-espresso transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
@@ -517,10 +467,7 @@
             </div>
         </nav>
 
-        <!-- ==========================================
-             CUSTOM MODAL XÁC NHẬN & TOAST THÔNG BÁO
-        =========================================== -->
-        <!-- Custom Confirm Modal (Thay thế confirm() của trình duyệt) -->
+        <!-- Custom Confirm Modal -->
         <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-espresso/50 backdrop-blur-xs flex items-center justify-center p-4">
             <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl animate-pop-in space-y-4">
                 <div class="text-center">
@@ -529,14 +476,14 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
                         </svg>
                     </div>
-                    <h3 id="modal-title" class="text-base font-extrabold text-espresso">Xác nhận xóa quán?</h3>
+                    <h3 id="modal-title" class="text-base font-extrabold text-espresso">Xác nhận?</h3>
                     <p id="modal-desc" class="text-xs text-stone-500 mt-1">Hành động này không thể hoàn tác.</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="closeCustomModal()" class="min-h-[44px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
+                    <button type="button" onclick="closeCustomModal()" class="min-h-[44px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
                         Hủy bỏ
                     </button>
-                    <button id="modal-confirm-btn" class="min-h-[44px] rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition">
+                    <button type="button" id="modal-confirm-btn" class="min-h-[44px] rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition">
                         Đồng ý
                     </button>
                 </div>
@@ -554,51 +501,15 @@
 
     <script>
         /**
-         * Chế độ sáng/tối. Lựa chọn được lưu riêng, không ảnh hưởng dữ liệu quán.
-         */
-        const THEME_STORAGE_KEY = 'hom_nay_an_gi_theme';
-
-        function applyTheme(theme) {
-            const isDark = theme === 'dark';
-            document.documentElement.classList.toggle('dark-mode', isDark);
-            const button = document.getElementById('theme-toggle');
-            const icon = document.getElementById('theme-toggle-icon');
-            if (button) {
-                const label = isDark ? 'Bật chế độ sáng' : 'Bật chế độ tối';
-                button.setAttribute('aria-label', label);
-                button.setAttribute('title', label);
-            }
-            if (icon) {
-                icon.innerHTML = isDark
-                    ? '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-                    : '<path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 018.5 3.5a8.5 8.5 0 1012 12z"/>';
-            }
-            const themeMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeMeta) themeMeta.setAttribute('content', isDark ? '#211e1b' : '#D95D39');
-        }
-
-        function toggleTheme() {
-            const nextTheme = document.documentElement.classList.contains('dark-mode') ? 'light' : 'dark';
-            applyTheme(nextTheme);
-            try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); }
-            catch (err) { console.warn('Không thể lưu giao diện:', err); }
-        }
-
-        (function initSavedTheme() {
-            try { applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light'); }
-            catch (err) { applyTheme('light'); }
-        })();
-
-        /**
          * ============================================================================
          * 1. KHỞI TẠO PWA MANIFEST ĐỘNG (DATA URI)
          * ============================================================================
          */
         (function initPWAManifest() {
             const manifestObj = {
-                name: "Hôm Nay Ăn Gì? - Gợi ý ẩm thực Hà Nội",
+                name: "Hôm Nay Ăn Gì? - 200 Quán Ngon Hà Nội",
                 short_name: "Hôm Nay Ăn Gì?",
-                description: "Ứng dụng chọn quán ăn, cafe ngẫu nhiên tại Hà Nội",
+                description: "Ứng dụng chọn quán ăn, quán bản địa và cafe ngẫu nhiên tại Hà Nội",
                 start_url: "./",
                 display: "standalone",
                 background_color: "#FFFBF5",
@@ -612,850 +523,272 @@
                     }
                 ]
             };
-            const stringManifest = JSON.stringify(manifestObj);
-            const blob = new Blob([stringManifest], { type: 'application/json' });
-            const manifestURL = URL.createObjectURL(blob);
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
             const manifestEl = document.getElementById('pwa-manifest');
-            if (manifestEl) manifestEl.setAttribute('href', manifestURL);
+            if (manifestEl) manifestEl.setAttribute('href', URL.createObjectURL(blob));
         })();
 
         /**
          * ============================================================================
-         * 2. DỮ LIỆU MẪU 100 ĐỊA ĐIỂM ĂN UỐNG THAM KHẢO TẠI HÀ NỘI
+         * 2. DỮ LIỆU 200 QUÁN ĂN & ĐỊA ĐIỂM TỤ TẬP HÀ NỘI (STORAGE_KEY: v4)
          * ============================================================================
          */
         const STORAGE_KEY = 'hom_nay_an_gi_v4';
-        const LEGACY_STORAGE_KEY = 'hom_nay_an_gi_v3';
 
+        function createPlace(id, name, area, signatureDish, price, category, weather, companion, isFavorite = false) {
+            return {
+                id,
+                name,
+                area,
+                signatureDish,
+                price,
+                category,
+                weather,
+                companion,
+                mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + area + ' Hà Nội')}`,
+                isFavorite
+            };
+        }
+
+        // Danh sách 200 địa điểm đa dạng khắp 15 khu vực/quận/huyện Hà Nội,
+        // bao gồm quán lớn nổi tiếng, quán nhỏ trong ngõ, hàng ăn sáng – tối – khuya, lẩu nướng lai rai, ăn vặt và cafe.
         const DEFAULT_PLACES = [
-            // ================= 1. QUẬN HOÀN KIẾM (9 QUÁN) =================
-            {
-                id: 'hk-1',
-                name: 'Bún Chả Hàng Quạt',
-                area: '74 Hàng Quạt, Hoàn Kiếm',
-                signatureDish: 'Bún chả que tre nướng than hoa & nem cua bể',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ch%E1%BA%A3+H%C3%A0ng+Qu%E1%BA%A1t+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hk-2',
-                name: 'Phở 10 Lý Quốc Sư',
-                area: '10 Lý Quốc Sư, Hoàn Kiếm',
-                signatureDish: 'Phở tái nạm gầu truyền thống & quẩy giòn',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+10+L%C3%BD+Qu%E1%BB%91c+S%C6%B0+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hk-3',
-                name: 'Bún Thang Bà Đức',
-                area: '48 Cầu Gỗ, Hoàn Kiếm',
-                signatureDish: 'Bún thang Hà Nội thanh ngọt đủ vị nấm hương tôm khô',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Hẹn hò'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Thang+B%C3%A0+%C4%90%E1%BB%A9c+48+C%E1%BA%A7u+G%E1%BB%97+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hk-4',
-                name: 'Xôi Yến Nguyễn Hữu Huân',
-                area: '35B Nguyễn Hữu Huân, Hoàn Kiếm',
-                signatureDish: 'Xôi xéo gà xé nấm, pate, chả mỡ & hành phi',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=X%C3%B4i+Y%E1%BA%BFn+35B+Nguy%E1%BB%85n+H%E1%BB%AFu+Hu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hk-5',
-                name: 'Cafe Giảng',
-                area: '39 Nguyễn Hữu Huân, Hoàn Kiếm',
-                signatureDish: 'Cà phê trứng nóng/đá & cacao trứng kem mịn',
-                price: '<50k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+Gi%E1%BA%A3ng+39+Nguy%E1%BB%85n+H%E1%BB%AFu+Hu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hk-6',
-                name: 'Tranquil Books & Coffee',
-                area: '5 Nguyễn Quang Bích, Hoàn Kiếm',
-                signatureDish: 'Cold Brew cam sả & bánh chuối nướng ấm',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tranquil+Books+%26+Coffee+5+Nguy%E1%BB%85n+Quang+B%C3%ADch+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hk-7',
-                name: 'Nộm Long Vi Dung',
-                area: '23 Hồ Hoàn Kiếm, Hoàn Kiếm',
-                signatureDish: 'Nộm bò khô thập cẩm, bánh bột lọc & nem cuốn',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%E1%BB%99m+Long+Vi+Dung+23+H%E1%BB%93+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hk-8',
-                name: 'Chè Bốn Mùa Hàng Cân',
-                area: '4 Hàng Cân, Hoàn Kiếm',
-                signatureDish: 'Chè sen nhãn lồng, bánh trôi tàu & lục tào xá',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+B%E1%BB%91n+M%C3%B9a+4+H%C3%A0ng+C%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hk-9',
-                name: 'Bếp Thái Koh Yam',
-                area: '34A Quang Trung, Hoàn Kiếm',
-                signatureDish: 'Lẩu Thái Tomyum, gà lạnh & nấm hải sản chiên',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%E1%BA%BFp+Th%C3%A1i+Koh+Yam+34A+Quang+Trung+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
+            // --- HOÀN KIẾM (20 quán) ---
+            createPlace('hk-01', 'Bún Chả Hàng Quạt', '74 Hàng Quạt, Hoàn Kiếm', 'Bún chả que tre nướng than hoa & nem cua bể • Quán ngõ phố cổ', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn'], true),
+            createPlace('hk-02', 'Phở 10 Lý Quốc Sư', '10 Lý Quốc Sư, Hoàn Kiếm', 'Phở tái nạm gầu truyền thống & quẩy giòn • Ăn sáng/trưa', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('hk-03', 'Bún Thang Bà Đức', '48 Cầu Gỗ, Hoàn Kiếm', 'Bún thang Hà Nội thanh ngọt trứng giò nấm • Quán gia đình lâu đời', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Hẹn hò']),
+            createPlace('hk-04', 'Xôi Yến Nguyễn Hữu Huân', '35B Nguyễn Hữu Huân, Hoàn Kiếm', 'Xôi xéo gà xé nấm, pate, chả mỡ & hành phi • Ăn no nhanh', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hk-05', 'Phở Gà Ngõ Trạm', 'Ngõ Trạm, Hàng Bông, Hoàn Kiếm', 'Phở gà trộn & phở nước da giòn • Quán ngõ bản địa', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hk-06', 'Bún Riêu Cua Hàng Bạc', '28 Hàng Bạc, Hoàn Kiếm', 'Bún riêu cua đồng đậu rán giò tai • Quán nhỏ phố cổ', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hk-07', 'Cháo Sườn Sụn Ngõ Huyện', '14 Ngõ Huyện, Hoàn Kiếm', 'Cháo sườn sụn ninh nhừ, quẩy giòn & ruốc • Ăn tối/khuya', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Hẹn hò']),
+            createPlace('hk-08', 'Bánh Mì Dân Tổ / Bánh Mì Ngõ Gạch', 'Ngõ Gạch, Cửa Đông, Hoàn Kiếm', 'Bánh mì pate trứng chả nóng giòn • Bữa khuya phố cổ', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('hk-09', 'Bún Đậu Ngõ Phất Lộc', 'Ngõ Phất Lộc, Hàng Bạc, Hoàn Kiếm', 'Bún đậu mẹt nhỏ chả cốm, lòng dồi & mắm tôm • Quán ngõ', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('hk-10', 'Miến Ngan Trộn Hàng Thiếc', '62 Hàng Thiếc, Hoàn Kiếm', 'Miến ngan trộn măng tươi lạc rang • Quán nhỏ bình dân', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hk-11', 'Nộm Long Vi Dung', '23 Hồ Hoàn Kiếm, Hoàn Kiếm', 'Nộm bò khô thập cẩm, bánh bột lọc & nem cuốn • Ăn vặt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hk-12', 'Chè Bốn Mùa Hàng Cân', '4 Hàng Cân, Hoàn Kiếm', 'Chè sen nhãn lồng, lục tào xá & bánh trôi • Giải nhiệt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hk-13', 'Bánh Rán Mặn Ngõ Hàn Thuyên / Chả Cá', '52 Chả Cá, Hoàn Kiếm', 'Bánh rán mặn nhân thịt miến & bánh rán ngọt mật • Ăn chiều', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('hk-14', 'Kem Tràng Tiền Ngõ / Phố Tràng Tiền', '35 Tràng Tiền, Hoàn Kiếm', 'Kem ốc quế & kem cốm dẻo truyền thống • Dạo phố', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hk-15', 'Cafe Giảng', '39 Nguyễn Hữu Huân, Hoàn Kiếm', 'Cà phê trứng nóng/đá & cacao trứng béo mịn • Nét xưa', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('hk-16', 'Tranquil Books & Coffee', '5 Nguyễn Quang Bích, Hoàn Kiếm', 'Cold Brew cam sả & bánh chuối nướng • Góc đọc/hẹn hò yên tĩnh', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hk-17', 'Cafe Đinh', '13 Đinh Tiên Hoàng, Hoàn Kiếm', 'Cà phê trứng nhìn ra Hồ Gươm • Gác nhỏ phố cổ', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hk-18', 'Lẩu Gà Tần & Lai Rai Tống Duy Tân', 'Ngõ Tống Duy Tân, Hoàn Kiếm', 'Gà tần thuốc bắc ngải cứu & đồ nhậu lai rai đêm • Tụ tập', '50k-150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('hk-19', 'Bếp Thái Koh Yam', '34A Quang Trung, Hoàn Kiếm', 'Lẩu Thái Tomyum, gà lạnh & món Thái đậm vị • Tụ tập/gia đình', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('hk-20', 'Nướng & Lai Rai Mã Mây', 'Mã Mây, Hàng Buồm, Hoàn Kiếm', 'Xiên nướng, lẩu nhỏ & bia mát • Lai rai buổi tối', '50k-150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
 
-            // ================= 2. QUẬN BA ĐÌNH (9 QUÁN) =================
-            {
-                id: 'bd-1',
-                name: 'Phở Cuốn Hương Mai',
-                area: '25 Ngũ Xã, Ba Đình',
-                signatureDish: 'Phở cuốn thịt bò, phở chiên phồng & phở chiên trứng',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+Cu%E1%BB%91n+H%C6%B0%C6%A1ng+Mai+25+Ng%C5%A9+X%C3%A3+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'bd-2',
-                name: 'Bánh Cuốn Bà Hoành',
-                area: '66 Tô Hiến Thành / Nguyễn Trường Tộ, Ba Đình',
-                signatureDish: 'Bánh cuốn Thanh Trì chả quế & thịt nướng',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+Cu%E1%BB%91n+N%C3%B3ng+Nguy%E1%BB%85n+Tr%C6%B0%E1%BB%9Dng+T%E1%BB%99+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'bd-3',
-                name: 'Bún Bò Huế O Xuân',
-                area: '5D Quang Trung / Văn Cao, Ba Đình',
-                signatureDish: 'Bún bò giò heo chả cua & bánh bèo chén',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+B%C3%B2+Hu%E1%BA%BF+O+Xu%C3%A2n+V%C4%83n+Cao+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'bd-4',
-                name: 'Mỳ Vằn Thắn Bình Tây',
-                area: '54 Hàng Chiếu / Đội Cấn, Ba Đình',
-                signatureDish: 'Mỳ vằn thắn sủi cảo chiên giòn & gan xá xíu',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=M%E1%BB%B3+V%E1%BA%B1n+Th%E1%BA%AFn+%C4%90%E1%BB%99i+C%E1%BA%A5n+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'bd-5',
-                name: 'Lẩu Bò Nhúng Dấm 555',
-                area: '108E1 Trần Huy Liệu, Giảng Võ, Ba Đình',
-                signatureDish: 'Lẩu bò nhúng dấm cuốn bánh tráng & bò nướng tảng',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+B%C3%B2+Nh%C3%BAng+D%E1%BA%A5m+555+Tr%E1%BA%A7n+Huy+Li%E1%BB%87u+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'bd-6',
-                name: 'Nướng Lụi 1988 Ngọc Hà',
-                area: '158 Ngọc Hà, Ba Đình',
-                signatureDish: 'Ba chỉ bò cuốn nấm, nầm nướng & lòng bò nướng',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n+N%C6%B0%E1%BB%9Bng+Ng%E1%BB%8Dc+H%C3%A0+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'bd-7',
-                name: 'Bánh Giò Cô Béo Thụy Khuê',
-                area: '3 Thụy Khuê, Ba Đình',
-                signatureDish: 'Bánh giò nóng đầy đặn giò lụa, chả cốm & nem chua',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+Gi%C3%B2+C%C3%B4+B%C3%A9o+3+Th%E1%BB%A5y+Khu%C3%AA+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'bd-8',
-                name: 'Chè Bưởi Tư Đỉnh Đội Cấn',
-                area: '275 Đội Cấn, Ba Đình',
-                signatureDish: 'Chè bưởi cùi giòn cốt dừa béo & sữa chua mít',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+B%C6%B0%E1%BB%9Fi+275+%C4%90%E1%BB%99i+C%E1%BA%A5n+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'bd-9',
-                name: 'Maison de Tet Decor / Cafe Yên',
-                area: '184 Quán Thánh, Ba Đình',
-                signatureDish: 'Cà phê Sapa kem sữa, Bạc xỉu & bánh ngọt thủ công',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+Y%C3%AAn+184+Qu%C3%A1n+Th%C3%A1nh+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
+            // --- BA ĐÌNH (18 quán) ---
+            createPlace('bd-01', 'Phở Cuốn Hương Mai', '25 Ngũ Xã, Ba Đình', 'Phở cuốn thịt bò, phở chiên phồng & phở chiên trứng • Đảo Ngũ Xã', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('bd-02', 'Bánh Cuốn Nóng Nguyễn Trường Tộ', 'Nguyễn Trường Tộ, Ba Đình', 'Bánh cuốn nhân thịt mộc nhĩ chả quế • Sáng/trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('bd-03', 'Bún Bò Huế O Xuân Văn Cao', 'Văn Cao, Liễu Giai, Ba Đình', 'Bún bò giò heo chả cua & bánh bèo chén • Đậm vị Huế', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('bd-04', 'Mỳ Vằn Thắn Đội Cấn', 'Đội Cấn, Ba Đình', 'Mỳ vằn thắn sủi cảo giòn & gan xá xíu • Quán ăn truyền thống', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('bd-05', 'Cơm Tấm & Cơm Gà Ngõ 376 Đường Bưởi', 'Ngõ 376 Đường Bưởi, Ba Đình', 'Cơm đùi gà chiên mắm & canh rau • Quán nhỏ bình dân', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('bd-06', 'Bún Cá Rô Đồng Thành Công', 'Khu tập thể Thành Công, Ba Đình', 'Bún cá rô chiên giòn rau cải xanh • Quán khu tập thể', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('bd-07', 'Bánh Mì Chảo Kim Mã', 'Kim Mã, Ba Đình', 'Bánh mì chảo pate trứng xúc xích & khoai tây • Ăn sáng/trưa', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('bd-08', 'Bánh Giò Cô Béo Thụy Khuê', '3 Thụy Khuê, Ba Đình', 'Bánh giò nóng giò lụa, chả cốm & nem chua • Ăn vặt chiều', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('bd-09', 'Chè Bưởi Đội Cấn', '275 Đội Cấn, Ba Đình', 'Chè bưởi cùi giòn nước cốt dừa & chè đỗ • Giải nhiệt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('bd-10', 'Sữa Chua Nếp Cẩm Trúc Bạch', 'Trúc Bạch, Ba Đình', 'Sữa chua nếp cẩm dẻo thơm & caramen • Ăn vặt hồ Trúc Bạch', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('bd-11', 'Bánh Khúc Nóng Ngõ Giảng Võ', 'Ngõ Giảng Võ, Ba Đình', 'Bánh khúc nóng vừng lạc đậm đà • Quán nhỏ ven ngõ', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('bd-12', 'Cafe Yên Quán Thánh', '184 Quán Thánh, Ba Đình', 'Cà phê kem sữa, bạc xỉu & góc ngồi chill • Hẹn hò/làm việc', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò'], true),
+            createPlace('bd-13', 'Cafe Ngõ 62 Ngọc Hà', 'Ngõ 62 Ngọc Hà, Ba Đình', 'Cà phê rang xay & trà thảo mộc • Ngõ nhỏ yên bình', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('bd-14', 'Trà Đá & Quạt Chả Ngõ Núi Trúc', 'Núi Trúc, Giảng Võ, Ba Đình', 'Quạt chả, nem chua & trà đá • Lai rai chiều tối', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Nhóm bạn']),
+            createPlace('bd-15', 'Lẩu Bò Nhúng Dấm 555 Trần Huy Liệu', '108E1 Trần Huy Liệu, Ba Đình', 'Lẩu bò nhúng dấm cuốn bánh tráng & bò nướng • Tụ tập', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('bd-16', 'Nướng Lụi Ngọc Hà', '158 Ngọc Hà, Ba Đình', 'Ba chỉ bò cuốn nấm, nầm nướng & đồ nhậu • Nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('bd-17', 'Lẩu Gà Măng Cay Hào Nam / Giảng Võ', 'Giảng Võ, Ba Đình', 'Lẩu gà măng cay & rau nhúng • Tụ tập đông người', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('bd-18', 'Bia Hơi & Đồ Nhắm Vạn Phúc', 'Vạn Phúc, Ba Đình', 'Bia tươi, lạc luộc, đậu lướt ván & mực nướng • Lai rai', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
 
-            // ================= 3. QUẬN ĐỐNG ĐA (9 QUÁN) =================
-            {
-                id: 'dd-1',
-                name: 'Bún Đậu Trung Hương Ngõ Phất Lộc / Đê La Thành',
-                area: '360 Đê La Thành, Đống Đa',
-                signatureDish: 'Bún đậu mẹt chả cốm, dồi sụn & mắm tôm pha chuẩn',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Trời nóng',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+%C4%90%E1%BA%ADu+M%E1%BA%AFm+T%C3%B4m+%C4%90%C3%AA+La+Th%C3%A0nh+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'dd-2',
-                name: 'Bún Ngan Nhàn Ngõ Trung Yên / Thái Hà',
-                area: 'Ngõ 117 Thái Hà, Đống Đa',
-                signatureDish: 'Bún măng tiết ngan chặt & ngan cháy tỏi thơm lừng',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ngan+Ch%C3%A1y+T%E1%BB%8Fi+Th%C3%A1i+H%C3%A0+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'dd-3',
-                name: 'Cơm Tấm Tư Mập Thái Thịnh',
-                area: '98 Thái Thịnh, Đống Đa',
-                signatureDish: 'Cơm tấm sườn cốt lết nướng mật ong, bì chả trứng',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+T%E1%BA%A5m+Th%C3%A1i+Th%E1%BB%8Bnh+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'dd-4',
-                name: 'Bánh Mì Chảo Cột Điện Quán',
-                area: '105B C3 Tập thể Nghĩa Tân / Đặng Văn Ngữ, Đống Đa',
-                signatureDish: 'Bánh mì chảo sốt tiêu đen pate trứng ốp & khoai nghiền',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%E1%BB%99t+%C4%90i%E1%BB%87n+Qu%C3%A1n+%C4%90%E1%BA%B7ng+V%C4%83n+Ng%E1%BB%AF+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'dd-5',
-                name: 'Lẩu Gà Lá É Tao Ngộ',
-                area: '42 Nguyên Hồng, Đống Đa',
-                signatureDish: 'Lẩu gà lá é Phú Yên măng tươi chua thanh cay nhẹ',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+G%C3%A0+L%C3%A1+%C3%89+Nguy%C3%AAn+H%E1%BB%93ng+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'dd-6',
-                name: 'Nướng Bò Nầm Xã Đàn',
-                area: '204 Xã Đàn, Đống Đa',
-                signatureDish: 'Bò nầm nướng chảo gang bơ tỏi & kim chi cải thảo',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C6%B0%E1%BB%9Bng+B%C3%B2+N%E1%BA%A7m+X%C3%A3+%C4%90%C3%A0n+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'dd-7',
-                name: 'Bánh Tráng Trộn Hàng Trống / Chùa Láng',
-                area: '112 Chùa Láng, Đống Đa',
-                signatureDish: 'Bánh tráng trộn bò khô trứng cút & trà tắc khổng lồ',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+Tr%C3%A1ng+Tr%E1%BB%99n+Ch%C3%B9a+L%C3%A1ng+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'dd-8',
-                name: 'Ốc Luộc Đinh Liệt / Hồ Đắc Di',
-                area: '1A Hồ Đắc Di, Đống Đa',
-                signatureDish: 'Ốc mít luộc lá chanh, ngao hấp dứa & nem chua rán',
-                price: '50k-150k',
-                category: 'Ăn vặt',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E1%BB%90c+Lu%E1%BB%99c+H%E1%BB%93+%C4%90%E1%BA%AFc+Di+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'dd-9',
-                name: 'Xofa Café & Bistro',
-                area: '14 Tống Duy Tân / Hoàng Cầu, Đống Đa',
-                signatureDish: 'Trà đào cam sả, cà phê muối & không gian sân vườn ấm',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+Ho%C3%A0ng+C%E1%BA%A7u+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
+            // --- ĐỐNG ĐA (18 quán) ---
+            createPlace('dd-01', 'Bún Đậu Mắm Tôm Đê La Thành', '360 Đê La Thành, Đống Đa', 'Bún đậu mẹt chả cốm, dồi sụn & mắm tôm pha • Ăn trưa/tối', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('dd-02', 'Bún Ngan Cháy Tỏi Thái Hà', 'Ngõ 117 Thái Hà, Đống Đa', 'Bún ngan chặt, ngan cháy tỏi thơm giòn • Quán ngõ đông khách', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('dd-03', 'Cơm Tấm Thái Thịnh', '98 Thái Thịnh, Đống Đa', 'Cơm tấm sườn nướng mật ong, bì chả trứng • Ăn no', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('dd-04', 'Bánh Mì Chảo Đặng Văn Ngữ', 'Đặng Văn Ngữ, Trung Tự, Đống Đa', 'Bánh mì chảo pate trứng ốp & khoai nghiền • Hẹn hò/ăn sáng', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('dd-05', 'Cơm Văn Phòng Ngõ 165 Thái Hà', 'Ngõ 165 Thái Hà, Đống Đa', 'Cơm sườn rim, cá kho & canh cua • Quán nhỏ dân văn phòng', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('dd-06', 'Bún Chả Sinh Từ Ngõ / Khâm Thiên', 'Khâm Thiên, Đống Đa', 'Bún chả nướng & nem rán giòn • Quán ăn quen thuộc', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('dd-07', 'Phở Bò Ngõ Chùa Láng', 'Ngõ 84 Chùa Láng, Đống Đa', 'Phở tái chín nước dùng ngọt thanh • Quán nhỏ sinh viên/dân địa phương', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('dd-08', 'Bánh Tráng Trộn Chùa Láng', '112 Chùa Láng, Đống Đa', 'Bánh tráng trộn bò khô trứng cút & trà tắc • Ăn vặt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('dd-09', 'Ốc Luộc Hồ Đắc Di', '1A Hồ Đắc Di, Nam Đồng, Đống Đa', 'Ốc mít luộc lá chanh, ngao hấp dứa & nem chua • Chiều tối', '50k-150k', 'Ăn vặt', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('dd-10', 'Trà Chanh & Hướng Dương Ngõ Tự Do / Ô Chợ Dừa', 'Ô Chợ Dừa, Đống Đa', 'Trà chanh, hướng dương & bánh gối • Tụ tập vỉa hè', '<50k', 'Ăn vặt', 'Trời nóng', ['Nhóm bạn']),
+            createPlace('dd-11', 'Bánh Gối & Nem Chua Rán Tôn Đức Thắng', 'Tôn Đức Thắng, Đống Đa', 'Bánh gối nhân đầy đặn & nem rán • Ăn vặt buổi chiều', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('dd-12', 'Cafe Hoàng Cầu', 'Hoàng Cầu, Ô Chợ Dừa, Đống Đa', 'Cà phê muối, trà đào cam sả & view hồ • Hẹn hò/chill', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('dd-13', 'Cafe Ngõ 198 Xã Đàn', 'Ngõ 198 Xã Đàn, Đống Đa', 'Cà phê cốt dừa & matcha latte • Quán nhỏ trong ngõ', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('dd-14', 'Trà Sữa & Đồ Uống Phạm Ngọc Thạch', 'Phạm Ngọc Thạch, Đống Đa', 'Trà trái cây nhiệt đới & trân châu • Giải khát', '<50k', 'Cafe', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('dd-15', 'Lẩu Gà Lá É Nguyên Hồng', '42 Nguyên Hồng, Đống Đa', 'Lẩu gà lá é măng tươi thanh chua • Tụ tập/gia đình', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('dd-16', 'Nướng Bò Nầm Xã Đàn', '204 Xã Đàn, Đống Đa', 'Bò nầm nướng chảo gang bơ tỏi • Tụ tập bạn bè', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('dd-17', 'Lẩu Ếch & Lai Rai Trường Chinh', 'Trường Chinh, Ngã Tư Sở, Đống Đa', 'Lẩu ếch măng cay & ếch rang muối • Tụ tập buổi tối', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('dd-18', 'Nướng Ngói & Đồ Nhậu Láng Hạ', 'Láng Hạ, Đống Đa', 'Nầm nướng, ba chỉ nướng & đồ nhắm • Tụ tập', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
 
-            // ================= 4. QUẬN HAI BÀ TRƯNG (9 QUÁN) =================
-            {
-                id: 'hbt-1',
-                name: 'Phở Thìn 13 Lò Đúc',
-                area: '13 Lò Đúc, Hai Bà Trưng',
-                signatureDish: 'Phở tái lăn xào lửa lớn đậm đà hành lá',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+Th%C3%ACn+13+L%C3%B2+%C4%90%C3%BAc+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hbt-2',
-                name: 'Bún Chả Sinh Từ',
-                area: '48 Trần Đại Nghĩa, Hai Bà Trưng',
-                signatureDish: 'Bún chả truyền thống, nem rán & nước mắm đu đủ giòn',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ch%E1%BA%A3+Sinh+T%E1%BB%AB+Tr%E1%BA%A7n+%C4%90%E1%BA%A1i+Ngh%C4%A9a+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hbt-3',
-                name: 'Bún Riêu Cua Bề Bề Bạch Mai',
-                area: '452 Bạch Mai, Hai Bà Trưng',
-                signatureDish: 'Bún riêu cua đồng, bề bề bóc nõn, giò tai & đậu rán',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ri%C3%AAu+B%E1%BB%81+B%E1%BB%81+B%E1%BA%A1ch+Mai+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hbt-4',
-                name: 'Cơm Niêu Kombo Lê Văn Thiêm / Kim Ngưu',
-                area: '26 Kim Ngưu, Hai Bà Trưng',
-                signatureDish: 'Cơm niêu bò sốt tiêu đen cháy giòn rụm hai mặt',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Ni%C3%AAu+Kombo+Kim+Ng%C6%B0u+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hbt-5',
-                name: 'Lẩu Riêu Cua Bắp Bò Phó Đức Chính / Triệu Việt Vương',
-                area: '112 Triệu Việt Vương, Hai Bà Trưng',
-                signatureDish: 'Lẩu riêu cua gạch béo ngậy, bắp bò hoa & sườn sụn',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+Ri%C3%AAu+Cua+Tri%E1%BB%87u+Vi%E1%BB%87t+V%C6%B0%C6%A1ng+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'hbt-6',
-                name: 'Nướng Lụi Bò Tơ Quán Mộc',
-                area: '102 Thái Thịnh / Bùi Thị Xuân, Hai Bà Trưng',
-                signatureDish: 'Bò tơ cuốn bánh tráng rau rừng & bê chao Mộc Châu',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Mọi thời tiết',
-                companion: ['Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%B2+T%C6%A1+Qu%C3%A1n+M%E1%BB%99c+B%C3%B9i+Th%E1%BB%8B+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hbt-7',
-                name: 'Cháo Sườn Sụn Huyền Anh Đồng Xuân / Tạ Quang Bửu',
-                area: '17 Tạ Quang Bửu, Bách Khoa, Hai Bà Trưng',
-                signatureDish: 'Cháo sườn sụn nấu bột mịn, ruốc thịt & quẩy giòn',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A1o+S%C6%B0%E1%BB%9Dn+S%E1%BB%A5n+T%E1%BA%A1+Quang+B%E1%BB%ADu+B%C3%A1ch+Khoa+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hbt-8',
-                name: 'Sữa Chua Trân Châu Hạ Long / Chè Bách Khoa',
-                area: 'Ngõ Tự Do, Đại La, Hai Bà Trưng',
-                signatureDish: 'Sữa chua trân châu cốt dừa & bánh xèo nem lụi',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+Ng%C3%B5+T%E1%BB%B1+Do+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'hbt-9',
-                name: 'Loading T / Cà Phê Phố Triệu Việt Vương',
-                area: '88 Triệu Việt Vương, Hai Bà Trưng',
-                signatureDish: 'Cà phê nâu đá truyền thống, cà phê cốt dừa & trà hoa quả',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+Tri%E1%BB%87u+Vi%E1%BB%87t+V%C6%B0%C6%A1ng+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
+            // --- HAI BÀ TRƯNG (16 quán) ---
+            createPlace('hbt-01', 'Phở Thìn 13 Lò Đúc', '13 Lò Đúc, Hai Bà Trưng', 'Phở tái lăn xào lửa lớn đậm đà hành lá • Ăn sáng/trưa', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn'], true),
+            createPlace('hbt-02', 'Bún Chả Trần Đại Nghĩa', '48 Trần Đại Nghĩa, Hai Bà Trưng', 'Bún chả nướng & nem rán • Quán ăn quen khu Bách Kinh Xây', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hbt-03', 'Bún Riêu Bề Bề Bạch Mai', '452 Bạch Mai, Hai Bà Trưng', 'Bún riêu cua đồng, bề bề bóc nõn & đậu rán • Đậm đà', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hbt-04', 'Cơm Niêu Kim Ngưu', '26 Kim Ngưu, Hai Bà Trưng', 'Cơm niêu bò sốt tiêu đen & cá kho • Ăn no chắc bụng', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('hbt-05', 'Cơm Bình Dân Ngõ Quỳnh', 'Ngõ Quỳnh, Quỳnh Lôi, Hai Bà Trưng', 'Cơm đĩa thịt kho, trứng rán & canh chua • Quán nhỏ bản địa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hbt-06', 'Bún Cá Ngõ 121 Kim Ngưu', 'Ngõ 121 Kim Ngưu, Hai Bà Trưng', 'Bún cá giòn & chả cá • Quán ngõ nhỏ gọn gàng', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hbt-07', 'Cháo Sườn Sụn Tạ Quang Bửu', '17 Tạ Quang Bửu, Bách Khoa, Hai Bà Trưng', 'Cháo sườn sụn mịn, ruốc & quẩy • Ăn chiều/tối', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('hbt-08', 'Chè & Ăn Vặt Ngõ Tự Do', 'Ngõ Tự Do, Đại La, Hai Bà Trưng', 'Chè thập cẩm, sữa chua trân châu & bánh xèo • Khu sinh viên', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('hbt-09', 'Bánh Mì Chảo Minh Khai', 'Minh Khai, Hai Bà Trưng', 'Bánh mì chảo sốt tiêu đen & trứng ốp • Ăn sáng/trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hbt-10', 'Nem Nướng & Ăn Vặt Lò Đúc', 'Lò Đúc, Hai Bà Trưng', 'Nem nướng cuốn bánh tráng & đồ ăn vặt • Hẹn hò', '50k-150k', 'Ăn vặt', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('hbt-11', 'Cafe Triệu Việt Vương', '88 Triệu Việt Vương, Hai Bà Trưng', 'Cà phê nâu đá, cà phê cốt dừa & trà hoa quả • Phố cafe', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hbt-12', 'Cafe Ngõ 294 Kim Ngưu', 'Ngõ 294 Kim Ngưu, Hai Bà Trưng', 'Cà phê phin & đồ uống mát lạnh • Quán nhỏ yên tĩnh', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hbt-13', 'Lẩu Riêu Cua Triệu Việt Vương', '112 Triệu Việt Vương, Hai Bà Trưng', 'Lẩu riêu cua gạch, bắp bò & sườn sụn • Tụ tập/gia đình', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('hbt-14', 'Bò Tơ Bùi Thị Xuân', 'Bùi Thị Xuân, Hai Bà Trưng', 'Bò tơ cuốn bánh tráng & món nướng • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Mọi thời tiết', ['Nhóm bạn']),
+            createPlace('hbt-15', 'Lẩu Gà Đen & Nướng Thanh Nhàn', 'Thanh Nhàn, Hai Bà Trưng', 'Lẩu gà đen & xiên nướng • Lai rai buổi tối', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('hbt-16', 'Bia & Đồ Nhắm Trần Khát Chân', 'Trần Khát Chân, Hai Bà Trưng', 'Đồ nhậu nướng, lẩu nhỏ & bia mát • Tụ tập', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
 
-            // ================= 5. QUẬN CẦU GIẤY (9 QUÁN) =================
-            {
-                id: 'cg-1',
-                name: 'Cơm Văn Phòng Bếp Nhà Duy Tân',
-                area: 'Ngõ 78 Duy Tân, Cầu Giấy',
-                signatureDish: 'Cơm sườn rim mặn ngọt, cá kho tộ & canh cua cà pháo',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+V%C4%83n+Ph%C3%B2ng+Duy+T%C3%A2n+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'cg-2',
-                name: 'Bún Cá Cay Hải Phòng Trung Hòa',
-                area: '105 Trung Hòa, Cầu Giấy',
-                signatureDish: 'Bún cá rô đồng chiên giòn, chả cá thu & dọc mùng',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+C%C3%A1+Cay+H%E1%BA%A3i+Ph%C3%B2ng+Trung+H%C3%B2a+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'cg-3',
-                name: 'Phở Gà Châm / Phở Bò Vũ Phạm Hàm',
-                area: '68 Vũ Phạm Hàm, Cầu Giấy',
-                signatureDish: 'Phở gà ta chặt đùi cánh da giòn & trứng non',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+G%C3%A0+V%C5%A9+Ph%E1%BA%A1m+H%C3%A0m+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'cg-4',
-                name: 'Bún Đậu Mắm Tôm Nghĩa Tân',
-                area: '104 C2 Tập thể Nghĩa Tân, Cầu Giấy',
-                signatureDish: 'Mẹt bún đậu thịt chân giò luộc, dồi sụn & nem rán',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời nóng',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+%C4%90%E1%BA%ADu+Ngh%C4%A9a+T%C3%A2n+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'cg-5',
-                name: 'Lẩu Nấm Gia Khánh Vũ Phạm Hàm',
-                area: '67 Vũ Phạm Hàm, Cầu Giấy',
-                signatureDish: 'Lẩu nấm thiên nhiên thanh bổ, gà ác & bò Mỹ nhúng',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+N%E1%BA%A5m+Gia+Kh%C3%A1nh+V%C5%A9+Ph%E1%BA%A1m+H%C3%A0m+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'cg-6',
-                name: 'Nướng Nhắng / Yakimono Trần Thái Tông',
-                area: '75 Trần Thái Tông, Cầu Giấy',
-                signatureDish: 'Ba chỉ bò Mỹ nướng sốt Nhật, dẻ sườn & bạch tuộc nướng',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yakimono+Tr%E1%BA%A7n+Th%C3%A1i+T%C3%B4ng+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'cg-7',
-                name: 'Bánh Mì Chảo & Nem Nướng Nha Trang Nghĩa Tân',
-                area: '108 A11 Nghĩa Tân, Cầu Giấy',
-                signatureDish: 'Nem nướng Nha Trang cuốn bánh tráng ram giòn sốt chấm béo',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Nem+N%C6%B0%E1%BB%9Bng+Nha+Trang+Ngh%C4%A9a+T%C3%A2n+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'cg-8',
-                name: 'Tào Phớ Nghĩa Tân',
-                area: '106 C2 Nghĩa Tân, Cầu Giấy',
-                signatureDish: 'Tào phớ caramen trân châu, thạch găng & hạt sen',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=T%C3%A0o+Ph%E1%BB%9B+Ngh%C4%A9a+T%C3%A2n+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'cg-9',
-                name: 'Aha / Kafa Café Nguyễn Khang',
-                area: '215 Nguyễn Khang, Cầu Giấy',
-                signatureDish: 'Cà phê cốt dừa, trà vải hạt chia & view sông Tô Lịch thoáng',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kafa+Cafe+Nguy%E1%BB%85n+Khang+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
+            // --- CẦU GIẤY (16 quán) ---
+            createPlace('cg-01', 'Cơm Văn Phòng Ngõ 78 Duy Tân', 'Ngõ 78 Duy Tân, Dịch Vọng Hậu, Cầu Giấy', 'Cơm sườn rim, cá kho tộ & canh cua • Bữa trưa văn phòng', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('cg-02', 'Bún Cá Cay Trung Hòa', '105 Trung Hòa, Cầu Giấy', 'Bún cá rô chiên giòn, chả cá thu & dọc mùng • Đậm đà', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn'], true),
+            createPlace('cg-03', 'Phở Gà Vũ Phạm Hàm', '68 Vũ Phạm Hàm, Yên Hòa, Cầu Giấy', 'Phở gà ta da giòn & trứng non • Ăn sáng/trưa', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('cg-04', 'Bún Đậu Mắm Tôm Nghĩa Tân', '104 C2 Tập thể Nghĩa Tân, Cầu Giấy', 'Mẹt bún đậu thịt chân giò, dồi sụn & nem rán • Khu Nghĩa Tân', '50k-150k', 'Ăn no', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('cg-05', 'Bún Chả Ngõ 120 Trần Cung / Hoàng Quốc Việt', 'Hoàng Quốc Việt, Cầu Giấy', 'Bún chả nướng thơm lừng & chả lá lốt • Ăn trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('cg-06', 'Cơm Sườn & Bún Chả Ngõ 86 Chùa Hà', 'Ngõ 86 Chùa Hà, Dịch Vọng, Cầu Giấy', 'Cơm bình dân & món ăn vặt • Quán nhỏ khu chợ/ngõ', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('cg-07', 'Nem Nướng Nha Trang Nghĩa Tân', '108 A11 Nghĩa Tân, Cầu Giấy', 'Nem nướng cuốn bánh tráng ram giòn • Ăn vặt/xế chiều', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('cg-08', 'Tào Phớ Nghĩa Tân', '106 C2 Nghĩa Tân, Cầu Giấy', 'Tào phớ caramen trân châu, thạch găng & hạt sen • Giải nhiệt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('cg-09', 'Bánh Cuốn Nóng Tô Hiệu', 'Tô Hiệu, Nghĩa Tân, Cầu Giấy', 'Bánh cuốn nóng nhân thịt mộc nhĩ • Ăn sáng/trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('cg-10', 'Xôi & Bánh Mì Ngõ 201 Cầu Giấy', 'Ngõ 201 Cầu Giấy, Cầu Giấy', 'Xôi gà xé, xôi chả & bánh mì nóng • Nhanh gọn', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình']),
+            createPlace('cg-11', 'Kafa Cafe Nguyễn Khang', '215 Nguyễn Khang, Yên Hòa, Cầu Giấy', 'Cà phê cốt dừa, trà vải & chỗ ngồi thoải mái • Hẹn hò/làm việc', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('cg-12', 'Cafe Ngõ 165 Cầu Giấy', 'Ngõ 165 Cầu Giấy, Quan Hoa, Cầu Giấy', 'Cà phê sữa đá & trà đào • Quán nhỏ trong ngõ', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('cg-13', 'Lẩu Nấm Gia Khánh Vũ Phạm Hàm', '67 Vũ Phạm Hàm, Cầu Giấy', 'Lẩu nấm thiên nhiên thanh bổ & bò nhúng • Gia đình/tụ tập', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('cg-14', 'Nướng Trần Thái Tông', '75 Trần Thái Tông, Dịch Vọng, Cầu Giấy', 'Ba chỉ bò nướng, dẻ sườn & bạch tuộc nướng • Tụ tập', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('cg-15', 'Lẩu Gà & Đồ Nướng Trung Kính', 'Trung Kính, Cầu Giấy', 'Lẩu gà & đồ nướng • Tụ tập bạn bè buổi tối', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('cg-16', 'Nướng Vỉa Hè & Lai Rai Nguyễn Phong Sắc', 'Nguyễn Phong Sắc, Cầu Giấy', 'Xiên nướng, chân gà nướng & bia mát • Lai rai', '50k-150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
 
-            // ================= 6. QUẬN TÂY HỒ (9 QUÁN) =================
-            {
-                id: 'th-1',
-                name: 'Bánh Tôm Hồ Tây',
-                area: '1 Thanh Niên, Tây Hồ',
-                signatureDish: 'Bánh tôm chiên giòn rụm ăn kèm rau sống nước mắm chua ngọt',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+T%C3%B4m+H%E1%BB%93+T%C3%A2y+1+Thanh+Ni%C3%AAn+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'th-2',
-                name: 'Bún Ốc Bà Ngoại / Cô Huệ Đặng Thai Mai',
-                area: '26 Đặng Thai Mai, Quảng An, Tây Hồ',
-                signatureDish: 'Bún ốc chuối đậu, ốc nhồi giòn sần sật & giò tai',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Hẹn hò'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+%E1%BB%90c+%C4%90%E1%BA%B7ng+Thai+Mai+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'th-3',
-                name: 'Bánh Đa Cua Chị Huệ Yên Phụ',
-                area: '148 Yên Phụ, Tây Hồ',
-                signatureDish: 'Bánh đa cua đỏ Hải Phòng chả lá lốt, bề bề & gạch cua',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+%C4%90a+Cua+Y%C3%AAn+Ph%E1%BB%A5+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'th-4',
-                name: 'Pizza 4P’s Xuân Diệu',
-                area: '43 Xuân Diệu, Quảng An, Tây Hồ',
-                signatureDish: 'Pizza phô mai Burrata tự làm, mỳ cua sốt kem & salad',
-                price: '>150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pizza+4Ps+43+Xu%C3%A2n+Di%E1%BB%87u+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'th-5',
-                name: 'Lẩu Gà Đen Tây Bắc Nghi Tàm',
-                area: '240 Nghi Tàm, Tây Hồ',
-                signatureDish: 'Lẩu gà đen H’Mông hầm thảo mộc, rau cải mèo & nấm',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+G%C3%A0+%C4%90en+Nghi+T%C3%A0m+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'th-6',
-                name: 'Bánh Giò / Thịt Xiên Nướng Nghi Tàm',
-                area: '188 Nghi Tàm, Tây Hồ',
-                signatureDish: 'Thịt xiên nướng tẩm mật ong nóng hổi & bánh mì xúc xích',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Th%E1%BB%8Bt+Xi%C3%AAn+N%C6%B0%E1%BB%9Bng+Nghi+T%C3%A0m+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'th-7',
-                name: 'Kem Hồ Tây Thanh Niên',
-                area: '1 Thủy Tạ / Thanh Niên, Tây Hồ',
-                signatureDish: 'Kem ốc quế cốm dừa, kem ly mát lạnh hóng gió Hồ Tây',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kem+H%E1%BB%93+T%C3%A2y+%C4%90%C6%B0%E1%BB%9Dng+Thanh+Ni%C3%AAn+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'th-8',
-                name: 'BonJour Cafe Quảng An',
-                area: '129 Nguyễn Đình Thi, Tây Hồ',
-                signatureDish: 'Trà bá tước cam vàng, Cold Brew & view hoàng hôn Hồ Tây',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+129+Nguy%E1%BB%85n+%C4%90%C3%ACnh+Thi+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'th-9',
-                name: 'Maison de Blanc Bakery & Cafe',
-                area: '5 Tây Hồ, Quảng An, Tây Hồ',
-                signatureDish: 'Bánh sừng bò hạnh nhân, Matcha Latte & sân vườn châu Âu',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maison+de+Blanc+5+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
+            // --- TÂY HỒ (14 quán) ---
+            createPlace('th-01', 'Bánh Tôm Hồ Tây', '1 Thanh Niên, Tây Hồ', 'Bánh tôm chiên giòn rụm kèm rau sống & nước chấm • Ven hồ', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('th-02', 'Bún Ốc Đặng Thai Mai', '26 Đặng Thai Mai, Quảng An, Tây Hồ', 'Bún ốc chuối đậu, ốc nhồi giòn sần sật • Khu Quảng An', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Hẹn hò']),
+            createPlace('th-03', 'Bánh Đa Cua Yên Phụ', '148 Yên Phụ, Tây Hồ', 'Bánh đa cua đỏ, chả lá lốt & bề bề • Đậm vị', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('th-04', 'Pizza Xuân Diệu', '43 Xuân Diệu, Quảng An, Tây Hồ', 'Pizza phô mai tươi, mỳ Ý & salad • Hẹn hò/tụ tập', '>150k', 'Ăn no', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('th-05', 'Bún Riêu & Cơm Quê Ngõ 76 An Dương', 'Ngõ 76 An Dương, Yên Phụ, Tây Hồ', 'Cơm gia đình & bún riêu • Quán nhỏ bản địa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('th-06', 'Thịt Xiên Nướng Nghi Tàm', '188 Nghi Tàm, Tây Hồ', 'Thịt xiên nướng mật ong & bánh mì nóng • Ăn vặt chiều tối', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('th-07', 'Kem Hồ Tây Thanh Niên', 'Đường Thanh Niên, Tây Hồ', 'Kem ốc quế cốm dừa & kem ly • Dạo mát Hồ Tây', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('th-08', 'Bánh Gối & Nem Chua Rán Lạc Long Quân', 'Lạc Long Quân, Tây Hồ', 'Bánh gối, nem chua rán & trà chanh • Ăn vặt ven hồ', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('th-09', 'Cafe View Hồ Nguyễn Đình Thi', '129 Nguyễn Đình Thi, Thụy Khuê, Tây Hồ', 'Trà cam sả, Cold Brew & ngắm hoàng hôn Hồ Tây • Hẹn hò', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò'], true),
+            createPlace('th-10', 'Bakery & Cafe Quảng An', '5 Tây Hồ, Quảng An, Tây Hồ', 'Bánh sừng bò, Matcha Latte & sân vườn • Hẹn hò/thư giãn', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('th-11', 'Cafe Ngõ 67 Tô Ngọc Vân', 'Ngõ 67 Tô Ngọc Vân, Quảng An, Tây Hồ', 'Cà phê & nước ép trái cây • Quán nhỏ yên tĩnh', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('th-12', 'Lẩu Gà Đen Nghi Tàm', '240 Nghi Tàm, Tây Hồ', 'Lẩu gà đen hầm thảo mộc, cải mèo & nấm • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('th-13', 'Nướng & Lẩu Ven Hồ Trích Sài', 'Trích Sài, Bưởi, Tây Hồ', 'Nướng than & lẩu hải sản/gà • Hẹn hò/tụ tập gió hồ', '>150k', 'Lẩu/Nướng', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('th-14', 'Quán Nhậu Bình Dân Nhật Tân', 'Nhật Tân, Tây Hồ', 'Đồ nướng, lẩu & bia mát • Tụ tập cuối tuần', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
 
-            // ================= 7. QUẬN THANH XUÂN (9 QUÁN) =================
-            {
-                id: 'tx-1',
-                name: 'Phở Bò Lâm / Phở Lý Quốc Sư Hoàng Minh Giám',
-                area: 'N2A Hoàng Minh Giám, Thanh Xuân',
-                signatureDish: 'Phở tái nạm gầu nước trong ngọt xương & quẩy giòn',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+L%C3%BD+Qu%E1%BB%91c+S%C6%B0+Ho%C3%A0ng+Minh+Gi%C3%A1m+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'tx-2',
-                name: 'Bún Chả Quạt Nguyễn Tuân',
-                area: '82 Nguyễn Tuân, Thanh Xuân',
-                signatureDish: 'Bún chả nướng than hoa, nem cua bể & chả lá lốt',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ch%E1%BA%A3+Nguy%E1%BB%85n+Tu%C3%A2n+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'tx-3',
-                name: 'Cơm Niêu Singapore Kombo Lê Văn Thiêm',
-                area: '60 Lê Văn Thiêm, Thanh Xuân',
-                signatureDish: 'Cơm niêu gà nướng sốt Teriyaki & bò sốt tiêu đen',
-                price: '50k-150k',
-                category: 'Ăn no',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Ni%C3%AAu+Kombo+60+L%C3%AA+V%C4%83n+Thi%C3%AAm+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'tx-4',
-                name: 'Bún Bò Huế Ngự Bình Vũ Trọng Phụng',
-                area: '108 Vũ Trọng Phụng, Thanh Xuân',
-                signatureDish: 'Bún bò Huế chuẩn vị mắm ruốc, móng giò & chả cua',
-                price: '<50k',
-                category: 'Ăn no',
-                weather: 'Trời lạnh',
-                companion: ['Một mình', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+B%C3%B2+Hu%E1%BA%BF+V%C5%A9+Tr%E1%BB%8Dng+Ph%E1%BB%A5ng+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'tx-5',
-                name: 'Lẩu Ếch Măng Cay Phong Ớ Nguyễn Trãi',
-                area: '328 Nguyễn Trãi, Thanh Xuân',
-                signatureDish: 'Lẩu ếch đồng om măng cay & ếch rang muối lá lốt',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+%E1%BA%BEch+Nguy%E1%BB%85n+Tr%C3%A3i+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            },
-            {
-                id: 'tx-6',
-                name: 'Nướng Ngói & Lẩu Thái Quan Nhân',
-                area: '145 Quan Nhân, Thanh Xuân',
-                signatureDish: 'Nầm bò nướng ngói bơ tỏi, lòng nướng & bánh mì mật ong',
-                price: '>150k',
-                category: 'Lẩu/Nướng',
-                weather: 'Trời lạnh',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C6%B0%E1%BB%9Bng+Ng%C3%B3i+Quan+Nh%C3%A2n+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'tx-7',
-                name: 'Bánh Xèo Nem Lụi Thượng Đình',
-                area: '72 Thượng Đình, Thanh Xuân',
-                signatureDish: 'Bánh xèo vỏ giòn rụm tôm thịt giá đỗ & nem lụi nướng sả',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+X%C3%A8o+Nem+L%E1%BB%A5i+Th%C6%B0%E1%BB%A3ng+%C4%90%C3%ACnh+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'tx-8',
-                name: 'Chè Dừa Dầm & Nem Chua Rán Vũ Tông Phan',
-                area: '215 Vũ Tông Phan, Thanh Xuân',
-                signatureDish: 'Chè dừa dầm Hải Phòng, nem chua rán & khoai tây lắc',
-                price: '<50k',
-                category: 'Ăn vặt',
-                weather: 'Trời nóng',
-                companion: ['Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+D%E1%BB%ABa+D%E1%BA%A7m+V%C5%A9+T%C3%B4ng+Phan+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: false
-            },
-            {
-                id: 'tx-9',
-                name: 'The Coffee House / Laika Cafe Nguyễn Trãi',
-                area: '490 Nguyễn Trãi, Thanh Xuân',
-                signatureDish: 'Trà sữa Oolong nướng, cà phê sữa đá & góc ngồi làm việc rộng',
-                price: '50k-150k',
-                category: 'Cafe',
-                weather: 'Mọi thời tiết',
-                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Laika+Cafe+Nguy%E1%BB%85n+Tr%C3%A3i+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
-                isFavorite: true
-            }
+            // --- THANH XUÂN (14 quán) ---
+            createPlace('tx-01', 'Phở Bò Hoàng Minh Giám', 'N2A Hoàng Minh Giám, Thanh Xuân', 'Phở tái nạm gầu nước trong ngọt xương • Ăn sáng/trưa', '50k-150k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('tx-02', 'Bún Chả Nguyễn Tuân', '82 Nguyễn Tuân, Thanh Xuân', 'Bún chả nướng than hoa & nem cua bể • Ăn trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('tx-03', 'Cơm Niêu Lê Văn Thiêm', '60 Lê Văn Thiêm, Nhân Chính, Thanh Xuân', 'Cơm niêu gà nướng & bò sốt tiêu đen • Ăn no', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('tx-04', 'Bún Bò Huế Vũ Trọng Phụng', '108 Vũ Trọng Phụng, Thanh Xuân', 'Bún bò Huế móng giò & chả cua • Đậm vị', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('tx-05', 'Cơm Văn Phòng Ngõ 90 Khuất Duy Tiến', 'Ngõ 90 Khuất Duy Tiến, Thanh Xuân', 'Cơm phần đầy đặn, canh ngon • Quán nhỏ khu dân cư', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('tx-06', 'Bún Đậu Ngõ 190 Nguyễn Trãi', 'Ngõ 190 Nguyễn Trãi, Thượng Đình, Thanh Xuân', 'Bún đậu mắm tôm chả cốm & thịt luộc • Quán ngõ', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('tx-07', 'Bánh Xèo Nem Lụi Thượng Đình', '72 Thượng Đình, Thanh Xuân', 'Bánh xèo giòn rụm & nem lụi nướng sả • Ăn vặt/xế chiều', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('tx-08', 'Chè Dừa Dầm Vũ Tông Phan', '215 Vũ Tông Phan, Khương Đình, Thanh Xuân', 'Chè dừa dầm, nem chua rán & khoai lắc • Ăn vặt tụ tập', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('tx-09', 'Bánh Tráng & Ăn Vặt Ngõ 44 Nhân Hòa', 'Ngõ 44 Nhân Hòa, Nhân Chính, Thanh Xuân', 'Bánh tráng cuốn, trứng nướng & trà tắc • Quán nhỏ bản địa', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('tx-10', 'Cafe Nguyễn Trãi', '490 Nguyễn Trãi, Thanh Xuân', 'Trà sữa Oolong nướng, cà phê sữa đá & chỗ ngồi rộng • Hẹn hò', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('tx-11', 'Cafe Ngõ 1 Lê Trọng Tấn', 'Ngõ 1 Lê Trọng Tấn, Khương Mai, Thanh Xuân', 'Cà phê rang xay & trà chanh • Quán nhỏ yên tĩnh', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('tx-12', 'Lẩu Ếch Măng Cay Nguyễn Trãi', '328 Nguyễn Trãi, Thanh Xuân', 'Lẩu ếch om măng cay & ếch rang muối • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn'], true),
+            createPlace('tx-13', 'Nướng Ngói Quan Nhân', '145 Quan Nhân, Nhân Chính, Thanh Xuân', 'Nầm bò nướng ngói bơ tỏi & lòng nướng • Tụ tập', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('tx-14', 'Lẩu & Đồ Nhậu Hoàng Đạo Thúy', 'Hoàng Đạo Thúy, Trung Hòa Nhân Chính, Thanh Xuân', 'Lẩu bò, lẩu hải sản & đồ nướng • Tụ tập/gia đình', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+
+            // --- LONG BIÊN (12 quán - Bản địa & ven sông Hồng) ---
+            createPlace('lb-01', 'Phở Bò & Phở Gà Ngọc Lâm', 'Ngọc Lâm, Long Biên', 'Phở bò nước dùng đậm đà • Ăn sáng khu Ngọc Lâm', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('lb-02', 'Bún Chả & Nem Rán Nguyễn Văn Cừ', 'Nguyễn Văn Cừ, Bồ Đề, Long Biên', 'Bún chả nướng than & nem rán giòn • Ăn trưa', '50k-150k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('lb-03', 'Bánh Đa Cua & Cơm Rang Sài Đồng', 'Sài Đồng, Long Biên', 'Bánh đa cua đầy đặn & cơm rang • Quán ăn khu Sài Đồng', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('lb-04', 'Bún Riêu Cua Ngõ 154 Ngọc Lâm', 'Ngõ 154 Ngọc Lâm, Long Biên', 'Bún riêu cua đồng & đậu rán • Quán nhỏ bản địa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('lb-05', 'Cháo Trai & Bánh Rán Gia Thụy', 'Gia Thụy, Long Biên', 'Cháo trai nóng & bánh rán mặn/ngọt • Ăn xế chiều', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('lb-06', 'Bánh Mì Chảo & Ăn Vặt Ái Mộ', 'Ái Mộ, Bồ Đề, Long Biên', 'Bánh mì chảo pate trứng & đồ ăn vặt • Khu Bồ Đề', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('lb-07', 'Chè & Sữa Chua Trân Châu Long Biên', 'Nguyễn Văn Cừ, Long Biên', 'Chè khúc bạch, sữa chua trân châu & trà sữa • Giải nhiệt', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('lb-08', 'Cafe View Sông Hồng / Bãi Giữa Long Biên', 'Bồ Đề, Long Biên', 'Cà phê sân vườn thoáng mát & gió sông • Thư giãn cuối tuần', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò'], true),
+            createPlace('lb-09', 'Cafe & Trà Thư Giãn Việt Hưng', 'Việt Hưng, Long Biên', 'Cà phê máy & trà trái cây • Khu đô thị Việt Hưng', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('lb-10', 'Lẩu Gà & Nướng Cổ Linh', 'Cổ Linh, Thạch Bàn, Long Biên', 'Lẩu gà & đồ nướng • Tụ tập nhóm bạn/gia đình', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('lb-11', 'Quán Nhậu Bình Dân Thạch Bàn', 'Thạch Bàn, Long Biên', 'Món nhậu đồng quê & lẩu nhỏ • Lai rai buổi tối', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+            createPlace('lb-12', 'Nướng & Lẩu Gia đình Phúc Lợi', 'Phúc Lợi, Long Biên', 'Lẩu riêu cua bò & món nướng • Sum họp cuối tuần', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+
+            // --- HÀ ĐÔNG (12 quán) ---
+            createPlace('hd-01', 'Phở Bò & Bún Chả Hà Cầu', 'Hà Cầu, Hà Đông', 'Phở bò & bún chả • Quán ăn quen khu Hà Cầu', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('hd-02', 'Bún Đậu Mắm Tôm Văn Quán', 'Khu đô thị Văn Quán, Hà Đông', 'Bún đậu mẹt chả cốm, dồi sụn & thịt luộc • Khu Văn Quán', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('hd-03', 'Cơm Tấm & Cơm Gà Mỗ Lao', 'Mỗ Lao, Hà Đông', 'Cơm sườn nướng & cơm gà • Quán ăn bình dân', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hd-04', 'Bún Riêu Cua & Bánh Cuốn Quang Trung Hà Đông', 'Quang Trung, Hà Đông', 'Bún riêu cua & bánh cuốn nóng • Ăn sáng/trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hd-05', 'Ăn Vặt Hồ Văn Quán', 'Hồ Văn Quán, Hà Đông', 'Trà chanh, nem chua rán, bánh tráng trộn • Dạo hồ tối', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('hd-06', 'Chè & Tào Phớ Nguyễn Trãi Hà Đông', 'Nguyễn Trãi, Hà Đông', 'Tào phớ & chè mát lạnh • Giải nhiệt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hd-07', 'Bánh Xèo & Nem Lụi Trần Phú Hà Đông', 'Trần Phú, Hà Đông', 'Bánh xèo giòn & nem lụi • Ăn vặt buổi chiều', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('hd-08', 'Cafe Sân Vườn Văn Quán', 'Văn Quán, Hà Đông', 'Cà phê & trà thảo mộc • Hẹn hò/gặp gỡ', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hd-09', 'Cafe Ngõ Nhỏ Mộ Lao', 'Mỗ Lao, Hà Đông', 'Cà phê sữa đá & đồ uống mát • Quán nhỏ dễ ngồi', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hd-10', 'Lẩu Gà & Nướng Dương Nội / Tố Hữu', 'Tố Hữu, Hà Đông', 'Lẩu gà & nướng • Tụ tập nhóm bạn/gia đình', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('hd-11', 'Nướng & Lai Rai Lê Trọng Tấn Hà Đông', 'Lê Trọng Tấn, La Khê, Hà Đông', 'Đồ nướng & bia mát • Lai rai buổi tối', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+            createPlace('hd-12', 'Lẩu Riêu Cua Bắp Bò Hà Đông', 'Nguyễn Khuyến, Văn Quán, Hà Đông', 'Lẩu riêu cua & bò nhúng • Tụ tập cuối tuần', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Hẹn hò', 'Nhóm bạn']),
+
+            // --- NAM TỪ LIÊM (10 quán) ---
+            createPlace('ntl-01', 'Phở & Cơm Văn Phòng Mỹ Đình', 'Mỹ Đình, Nam Từ Liêm', 'Phở bò & cơm suất văn phòng • Khu Mỹ Đình', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('ntl-02', 'Bún Chả & Bún Đậu Mễ Trì', 'Mễ Trì, Nam Từ Liêm', 'Bún chả & bún đậu mắm tôm • Quán ăn khu Mễ Trì', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('ntl-03', 'Bánh Đa Cua & Miến Trộn Cầu Diễn / Phú Đô', 'Phú Đô, Nam Từ Liêm', 'Bánh đa cua & miến trộn • Ăn trưa/tối', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('ntl-04', 'Xôi & Bánh Mì Ngõ Mỹ Đình', 'Mỹ Đình 1, Nam Từ Liêm', 'Xôi nóng & bánh mì kẹp • Nhanh gọn', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình']),
+            createPlace('ntl-05', 'Ăn Vặt & Chè Khu Mỹ Đình', 'Mễ Trì Hạ, Nam Từ Liêm', 'Chè, sữa chua & đồ ăn vặt • Tụ tập', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('ntl-06', 'Ốc & Nem Chua Rán Trần Văn Lai', 'Trần Văn Lai, Mễ Trì, Nam Từ Liêm', 'Ốc luộc, nem rán & đồ vặt • Buổi tối', '50k-150k', 'Ăn vặt', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('ntl-07', 'Cafe Sân Vườn Khu Đô Thị Mỹ Đình', 'Mỹ Đình, Nam Từ Liêm', 'Cà phê & trà trái cây • Gặp gỡ/làm việc', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('ntl-08', 'Cafe Nhỏ Yên Tĩnh Mễ Trì', 'Mễ Trì, Nam Từ Liêm', 'Cà phê phin & bạc xỉu • Quán nhỏ bản địa', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('ntl-09', 'Lẩu & Nướng Lê Quang Đạo / Mỹ Đình', 'Lê Quang Đạo, Nam Từ Liêm', 'Lẩu & nướng • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('ntl-10', 'Quán Nhậu & Lẩu Bình Dân Đại Mỗ', 'Đại Mỗ, Nam Từ Liêm', 'Đồ nhậu & lẩu nhỏ • Lai rai cuối tuần', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+
+            // --- BẮC TỪ LIÊM (10 quán) ---
+            createPlace('btl-01', 'Phở Bò & Bún Chả Cổ Nhuế', 'Cổ Nhuế, Bắc Từ Liêm', 'Phở bò & bún chả nướng • Khu Cổ Nhuế', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('btl-02', 'Cơm Sinh Viên & Bình Dân Phạm Văn Đồng', 'Phạm Văn Đồng, Cổ Nhuế, Bắc Từ Liêm', 'Cơm phần giá rẻ, đầy đặn • Quán quen khu vực', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('btl-03', 'Bún Riêu & Bánh Cuốn Đức Thắng', 'Đức Thắng, Bắc Từ Liêm', 'Bún riêu cua & bánh cuốn nóng • Ăn sáng/trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('btl-04', 'Bún Đậu Mắm Tôm Xuân Đỉnh', 'Xuân Đỉnh, Bắc Từ Liêm', 'Bún đậu mẹt & chả cốm • Khu Xuân Đỉnh', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('btl-05', 'Ăn Vặt & Chè Cổ Nhuế', 'Cổ Nhuế, Bắc Từ Liêm', 'Chè, trà chanh & đồ ăn vặt • Tụ tập', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('btl-06', 'Bánh Rán & Nem Chua Rán Xuân La / Xuân Đỉnh', 'Xuân Đỉnh, Bắc Từ Liêm', 'Bánh rán & nem chua rán • Xế chiều', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('btl-07', 'Cafe Sân Vườn Ngoại Giao Đoàn / Xuân Đỉnh', 'Xuân Đỉnh, Bắc Từ Liêm', 'Cà phê & trà • Không gian thoáng đãng', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('btl-08', 'Cafe Ngõ Nhỏ Cổ Nhuế', 'Cổ Nhuế, Bắc Từ Liêm', 'Cà phê sữa đá & đồ uống mát • Quán nhỏ', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('btl-09', 'Lẩu Gà & Nướng Phạm Văn Đồng', 'Phạm Văn Đồng, Bắc Từ Liêm', 'Lẩu gà & nướng • Tụ tập bạn bè', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('btl-10', 'Quán Nhậu Bình Dân Liên Mạc / Đông Ngạc', 'Đông Ngạc, Bắc Từ Liêm', 'Món nhậu & lẩu • Lai rai buổi tối', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+
+            // --- HOÀNG MAI (10 quán) ---
+            createPlace('hm-01', 'Bún Chả & Phở Bò Định Công', 'Định Công, Hoàng Mai', 'Bún chả & phở bò • Khu Định Công', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hm-02', 'Cơm Văn Phòng & Cơm Tấm Linh Đàm', 'Bán đảo Linh Đàm, Hoàng Mai', 'Cơm sườn & cơm phần • Khu Linh Đàm', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('hm-03', 'Bún Riêu & Bánh Đa Cua Tân Mai', 'Tân Mai, Hoàng Mai', 'Bún riêu cua & bánh đa cua • Khu Tân Mai', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hm-04', 'Bún Đậu Mắm Tôm Giáp Bát / Trương Định', 'Trương Định, Hoàng Mai', 'Bún đậu mẹt chả cốm • Ăn trưa', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('hm-05', 'Ăn Vặt & Trà Chanh Ven Hồ Linh Đàm', 'Linh Đàm, Hoàng Mai', 'Trà chanh, hướng dương & đồ ăn vặt • Dạo hồ tối', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('hm-06', 'Chè & Sữa Chua Tân Mai', 'Tân Mai, Hoàng Mai', 'Chè mát lạnh & sữa chua • Giải nhiệt', '<50k', 'Ăn vặt', 'Trời nóng', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hm-07', 'Cafe Sân Vườn Linh Đàm', 'Linh Đàm, Hoàng Mai', 'Cà phê & trà trái cây • Gặp gỡ/thư giãn', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('hm-08', 'Cafe Nhỏ Định Công', 'Định Công, Hoàng Mai', 'Cà phê phin & bạc xỉu • Quán nhỏ bản địa', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('hm-09', 'Lẩu & Nướng Kim Giang / Định Công', 'Định Công, Hoàng Mai', 'Lẩu & đồ nướng • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('hm-10', 'Quán Nhậu & Lai Rai Giải Phóng / Giáp Bát', 'Giáp Bát, Hoàng Mai', 'Đồ nhậu & lẩu nhỏ • Lai rai buổi tối', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+
+            // --- GIA LÂM (9 quán - Ngoại thành phía Đông) ---
+            createPlace('gl-01', 'Phở & Cơm Quê Trâu Quỳ', 'Trâu Quỳ, Gia Lâm', 'Phở bò & cơm gia đình • Khu Trâu Quỳ', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('gl-02', 'Bún Chả & Bún Đậu Ngô Xuân Quảng', 'Ngô Xuân Quảng, Trâu Quỳ, Gia Lâm', 'Bún chả & bún đậu • Quán ăn quen thuộc', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('gl-03', 'Cơm Gà & Bánh Cuốn Yên Viên', 'Yên Viên, Gia Lâm', 'Cơm gà & bánh cuốn • Quán bản địa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('gl-04', 'Ăn Vặt & Chè Trâu Quỳ', 'Trâu Quỳ, Gia Lâm', 'Chè, nem chua rán & đồ ăn vặt • Khu Trâu Quỳ', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('gl-05', 'Bánh Rán & Bánh Tẻ Làng Nghề Gia Lâm', 'Đa Tốn / Bát Tràng, Gia Lâm', 'Bánh tẻ & đồ ăn vặt bản địa • Khám phá vùng ven', '<50k', 'Ăn vặt', 'Mọi thời tiết', ['Hẹn hò', 'Nhóm bạn'], true),
+            createPlace('gl-06', 'Cafe Sân Vườn Khu Đô Thị Gia Lâm', 'Đa Tốn, Gia Lâm', 'Cà phê & trà • Không gian rộng rãi', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('gl-07', 'Cafe Nhỏ Trâu Quỳ', 'Trâu Quỳ, Gia Lâm', 'Cà phê sữa đá & đồ uống mát • Quán nhỏ', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('gl-08', 'Lẩu Gà & Nướng Trâu Quỳ', 'Trâu Quỳ, Gia Lâm', 'Lẩu gà & nướng • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('gl-09', 'Quán Nhậu Đồng Quê Bát Tràng / Cổ Bi', 'Cổ Bi, Gia Lâm', 'Món đồng quê & lai rai • Tụ tập cuối tuần', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+
+            // --- ĐÔNG ANH (9 quán - Ngoại thành phía Bắc) ---
+            createPlace('da-01', 'Phở Bò & Bún Chả Thị Trấn Đông Anh', 'Thị trấn Đông Anh, Đông Anh', 'Phở bò & bún chả • Khu trung tâm Đông Anh', '<50k', 'Ăn no', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('da-02', 'Cơm Bình Dân & Bún Riêu Uy Nỗ', 'Uy Nỗ, Đông Anh', 'Cơm suất & bún riêu cua • Quán bản địa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('da-03', 'Bánh Cuốn & Miến Trộn Nguyên Khê', 'Nguyên Khê, Đông Anh', 'Bánh cuốn & miến trộn • Ăn sáng/trưa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('da-04', 'Ăn Vặt & Chè Đông Anh', 'Cao Lỗ, Đông Anh', 'Chè & đồ ăn vặt • Tụ tập buổi tối', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('da-05', 'Bánh Giò & Đồ Nướng Vặt Đông Anh', 'Thị trấn Đông Anh, Đông Anh', 'Bánh giò nóng & xiên nướng • Xế chiều', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('da-06', 'Cafe Sân Vườn Đông Anh', 'Uy Nỗ, Đông Anh', 'Cà phê & trà • Không gian thoáng', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò', 'Nhóm bạn']),
+            createPlace('da-07', 'Cafe Nhỏ Thị Trấn Đông Anh', 'Thị trấn Đông Anh, Đông Anh', 'Cà phê phin & bạc xỉu • Quán nhỏ bản địa', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('da-08', 'Lẩu Gà & Nướng Đông Anh', 'Việt Hùng, Đông Anh', 'Lẩu gà & nướng • Tụ tập bạn bè', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('da-09', 'Quán Nhậu & Lẩu Bình Dân Hải Bối / Vĩnh Ngọc', 'Vĩnh Ngọc, Đông Anh', 'Đồ nhậu & lẩu • Lai rai cuối tuần', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn']),
+
+            // --- THANH TRÌ (9 quán - Ngoại thành phía Nam) ---
+            createPlace('ttr-01', 'Bún Chả & Phở Bò Văn Điển', 'Văn Điển, Thanh Trì', 'Bún chả & phở bò • Khu Văn Điển', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('ttr-02', 'Cơm Bình Dân & Bún Riêu Tứ Hiệp', 'Tứ Hiệp, Thanh Trì', 'Cơm phần & bún riêu • Quán bản địa', '<50k', 'Ăn no', 'Mọi thời tiết', ['Một mình', 'Nhóm bạn']),
+            createPlace('ttr-03', 'Bánh Cuốn & Bún Đậu Ngọc Hồi', 'Ngọc Hồi, Thanh Trì', 'Bún đậu mắm tôm & bánh cuốn • Khu Ngọc Hồi', '<50k', 'Ăn no', 'Trời nóng', ['Một mình', 'Nhóm bạn']),
+            createPlace('ttr-04', 'Ăn Vặt & Chè Văn Điển', 'Văn Điển, Thanh Trì', 'Chè & đồ ăn vặt • Tụ tập', '<50k', 'Ăn vặt', 'Trời nóng', ['Hẹn hò', 'Nhóm bạn']),
+            createPlace('ttr-05', 'Nem Chua Rán & Đồ Vặt Tứ Hiệp', 'Tứ Hiệp, Thanh Trì', 'Nem chua rán & đồ ăn vặt • Chiều tối', '<50k', 'Ăn vặt', 'Trời lạnh', ['Một mình', 'Nhóm bạn']),
+            createPlace('ttr-06', 'Cafe Sân Vườn Tứ Hiệp / Thanh Trì', 'Tứ Hiệp, Thanh Trì', 'Cà phê & trà • Không gian thoáng đãng', '50k-150k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('ttr-07', 'Cafe Nhỏ Văn Điển', 'Văn Điển, Thanh Trì', 'Cà phê sữa đá & đồ uống mát • Quán nhỏ', '<50k', 'Cafe', 'Mọi thời tiết', ['Một mình', 'Hẹn hò']),
+            createPlace('ttr-08', 'Lẩu Gà & Nướng Thanh Trì', 'Ngọc Hồi, Thanh Trì', 'Lẩu gà & nướng • Tụ tập nhóm bạn', '>150k', 'Lẩu/Nướng', 'Trời lạnh', ['Nhóm bạn']),
+            createPlace('ttr-09', 'Quán Nhậu Bình Dân Vĩnh Quỳnh', 'Vĩnh Quỳnh, Thanh Trì', 'Món nhậu & lẩu nhỏ • Lai rai buổi tối', '50k-150k', 'Lẩu/Nướng', 'Trời nóng', ['Nhóm bạn'])
         ];
-
-        // 37 địa điểm bổ sung được tuyển chọn từ các danh sách đánh giá/tra cứu địa điểm Hà Nội.
-        // Link bản đồ là truy vấn Google Maps để người dùng kiểm tra giờ mở cửa và đúng chi nhánh trước khi đi.
-        const EXTRA_PLACES = [
-            ['Cái Mâm Restaurant','23 Đào Duy Từ, Hoàn Kiếm','Món Việt, món nhà và món truyền thống','50k-150k','Ăn no'],
-            ['May Restaurant','51 Mã Mây, Hoàn Kiếm','Món Việt truyền thống','50k-150k','Ăn no'],
-            ['Phở Inn - Lê Thái Tổ','6 Lê Thái Tổ, Hoàn Kiếm','Phở bò truyền thống','50k-150k','Ăn no'],
-            ['Phở Gà Huyền Hương','20 Báo Khánh, Hoàn Kiếm','Phở gà','50k-150k','Ăn no'],
-            ['Bún chả ngon','4 Nguyễn Siêu, Hoàn Kiếm','Bún chả Hà Nội','<50k','Ăn no'],
-            ['Bún chả CỘI phố cổ','57 Nguyễn Hữu Huân, Hoàn Kiếm','Bún chả và lựa chọn món chay','50k-150k','Ăn no'],
-            ['Bún Chả Que Tre Bình Chung','30 Thợ Nhuộm, Hoàn Kiếm','Bún chả que tre','50k-150k','Ăn no'],
-            ['Tuệ An - Bánh Cuốn Nóng & Phở Bò','14B Báo Khánh, Hoàn Kiếm','Bánh cuốn nóng, phở bò','<50k','Ăn no'],
-            ['Phở Halal & Bánh Mì','40 Đồng Xuân, Hoàn Kiếm','Phở, bánh mì và bún bò Nam Bộ','50k-150k','Ăn no'],
-            ['MẸT Vietnamese Restaurant','29 Hàng Trống, Hoàn Kiếm','Mâm món Việt truyền thống','50k-150k','Ăn no'],
-            ['TÉP Vietnamese Restaurant','53 Hàng Bồ, Hoàn Kiếm','Món Việt và món chay','50k-150k','Ăn no'],
-            ["Hong Hoai's Restaurant",'20 Bát Đàn, Hoàn Kiếm','Món Việt tổng hợp','50k-150k','Ăn no'],
-            ['Bun Cha Ta Hanoi','21 Nguyễn Hữu Huân, Hoàn Kiếm','Bún chả và nem rán','50k-150k','Ăn no'],
-            ['Quán Ăn Ngon','18 Phan Bội Châu, Hoàn Kiếm','Các món ăn ba miền','50k-150k','Ăn no'],
-            ["Pizza 4P's Tràng Tiền",'43 Tràng Tiền, Hoàn Kiếm','Pizza phô mai tự làm','>150k','Ăn no'],
-            ['Phở Trịnh','36 Võ Văn Dũng, Đống Đa','Phở bò','50k-150k','Ăn no'],
-            ['Phở Ngà','2A Long Biên 2, Long Biên','Phở bò','50k-150k','Ăn no'],
-            ['Phở bò Cô Hoa','45 Phùng Hưng, Hoàn Kiếm','Phở bò','50k-150k','Ăn no'],
-            ['Phở Chay An Bình','5 Phan Huy Chú, Hoàn Kiếm','Phở chay','<50k','Ăn no'],
-            ['Phở Bò Nhung Bình','69 ngõ 16/77 Định Công Hạ, Hoàng Mai','Phở bò','50k-150k','Ăn no'],
-            ['Phở Linh Béo','198 Xã Đàn, Đống Đa','Phở bò','50k-150k','Ăn no'],
-            ['Phở Ngọc Béo Phố Cổ','1 Tống Duy Tân, Hoàn Kiếm','Phở bò','50k-150k','Ăn no'],
-            ['Bún Bò Huế Ngự Uyển','172 Phố Vọng, Hai Bà Trưng','Bún bò Huế','50k-150k','Ăn no'],
-            ['Bánh Tráng Phú Cường - Cơ sở 4','100 Vũ Phạm Hàm, Cầu Giấy','Bánh tráng cuốn và món ăn vặt','50k-150k','Ăn vặt'],
-            ['Ốc Gao Tây Hồ','Trích Sài, Tây Hồ','Ốc và hải sản','50k-150k','Ăn vặt'],
-            ['Cơm Sườn Cay HiMC','41 ngõ 335 Nguyễn Trãi, Thanh Xuân','Cơm sườn cay','50k-150k','Ăn no'],
-            ['Xiăo Chì - Ăn Vặt Trung Hoa','109 ngõ 4C Đặng Văn Ngữ, Đống Đa','Đồ ăn vặt Trung Hoa','<50k','Ăn vặt'],
-            ['Hẻm Bánh Tráng','7 Nguyễn Bỉnh Khiêm, Hai Bà Trưng','Bánh tráng trộn','<50k','Ăn vặt'],
-            ['Lẩu Nướng Bà Oanh','103 Hồng Hà, Hoàn Kiếm','Lẩu nướng và các món bò nướng','50k-150k','Lẩu/Nướng'],
-            ['Quán Nướng Toro - Buffet Lẩu Nướng','30 Phạm Văn Đồng, Cầu Giấy','Buffet lẩu nướng','50k-150k','Lẩu/Nướng'],
-            ['Lẩu Nướng Corner Z','391 Nguyễn Xiển, Thanh Xuân','Lẩu nướng','50k-150k','Lẩu/Nướng'],
-            ['Nhất Nướng Phùng Khoang - Cơ sở 4','Ngõ 67 Phùng Khoang, Nam Từ Liêm','Nướng tại bàn và lẩu','50k-150k','Lẩu/Nướng'],
-            ['Lẩu nướng 9Buk','94 Hoàng Quốc Việt, Cầu Giấy','Buffet lẩu nướng','50k-150k','Lẩu/Nướng'],
-            ['Lẩu nướng A&E','32 Đồng Me, Nam Từ Liêm','Lẩu nướng','50k-150k','Lẩu/Nướng'],
-            ['Lẩu Nướng Cô Quỳnh','455 Vũ Tông Phan, Thanh Xuân','Lẩu nướng','50k-150k','Lẩu/Nướng'],
-            ['Nhà Hàng Hải Sản Biển Đông','Ngõ 84 Trần Thái Tông, Cầu Giấy','Hải sản tươi sống','>150k','Ăn no'],
-            ['The Note Coffee','Phố Lương Văn Can, Hoàn Kiếm','Cà phê và đồ uống','<50k','Cafe']
-        ].map((item, index) => ({
-            id: `extra-${index + 1}`, name: item[0], area: item[1], signatureDish: item[2],
-            price: item[3], category: item[4], weather: item[4] === 'Lẩu/Nướng' ? 'Trời lạnh' : 'Mọi thời tiết',
-            companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
-            mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item[0] + ' ' + item[1] + ' Hà Nội')}`,
-            isFavorite: false
-        }));
-        DEFAULT_PLACES.push(...EXTRA_PLACES);
 
         // State toàn cục của ứng dụng
         let places = [];
         let activeFilters = {
-            price: [],      // Mảng các mức giá đang chọn
-            category: [],   // Mảng loại hình đang chọn
-            weather: [],    // Mảng thời tiết đang chọn
-            companion: [],  // Mảng đối tượng đi cùng đang chọn
-            district: []    // Mảng quận nội thành đang chọn
+            price: [],
+            category: [],
+            weather: [],
+            companion: [],
+            district: []
         };
         let listViewState = {
             favOnly: false,
@@ -1465,24 +798,18 @@
         let currentWinnerId = null;
 
         /**
-         * Tải dữ liệu từ LocalStorage, nếu chưa có thì khởi tạo 10 quán mẫu Hà Nội
+         * Tải dữ liệu từ LocalStorage, nếu chưa có thì khởi tạo 200 quán mẫu Hà Nội
          */
         function loadPlaces() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+                const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) {
                     places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
+                    savePlaces();
                 } else {
                     const parsed = JSON.parse(raw);
                     places = Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_PLACES));
-                    // Giữ quán/yêu thích người dùng đã lưu, đồng thời bổ sung những địa điểm mới chưa có.
-                    const known = new Set(places.map(p => String(p.name || '').trim().toLocaleLowerCase('vi')));
-                    DEFAULT_PLACES.forEach(p => {
-                        const key = p.name.trim().toLocaleLowerCase('vi');
-                        if (!known.has(key)) places.push(JSON.parse(JSON.stringify(p)));
-                    });
                 }
-                savePlaces();
             } catch (err) {
                 console.error('Lỗi đọc LocalStorage:', err);
                 places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
@@ -1530,33 +857,23 @@
             showToast('Đã đặt lại toàn bộ bộ lọc');
         }
 
-        /**
-         * Lọc danh sách quán dựa trên các tiêu chí đã chọn
-         * - Trong cùng 1 nhóm (VD: chọn cả <50k và 50k-150k): logic OR (khớp 1 trong 2)
-         * - Giữa các nhóm khác nhau (Giá AND Loại hình AND Thời tiết AND Đi cùng AND Quận): logic AND
-         */
         function getFilteredPlaces() {
             return places.filter(place => {
-                // 1. Lọc theo mức giá
                 if (activeFilters.price.length > 0 && !activeFilters.price.includes(place.price)) {
                     return false;
                 }
-                // 2. Lọc theo loại hình
                 if (activeFilters.category.length > 0 && !activeFilters.category.includes(place.category)) {
                     return false;
                 }
-                // 3. Lọc theo thời tiết (Nếu quán ghi 'Mọi thời tiết' thì luôn khớp hoặc khớp chính xác)
                 if (activeFilters.weather.length > 0) {
                     const matchWeather = activeFilters.weather.includes(place.weather) || place.weather === 'Mọi thời tiết';
                     if (!matchWeather) return false;
                 }
-                // 4. Lọc theo đi cùng (mảng companion của quán chứa ít nhất 1 lựa chọn)
                 if (activeFilters.companion.length > 0) {
                     const placeCompanions = Array.isArray(place.companion) ? place.companion : [place.companion];
                     const hasMatch = activeFilters.companion.some(c => placeCompanions.includes(c));
                     if (!hasMatch) return false;
                 }
-                // 5. Lọc theo quận nội thành (so khớp tên quận trong trường area)
                 if (activeFilters.district.length > 0) {
                     const areaLower = (place.area || '').toLowerCase();
                     const matchDistrict = activeFilters.district.some(d => areaLower.includes(d.toLowerCase()));
@@ -1573,28 +890,27 @@
                 const isSelected = activeFilters[group].includes(val);
 
                 if (isSelected) {
-                    btn.className = 'filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold border transition bg-terracotta-600 text-white border-terracotta-600 shadow-sm scale-[1.02]';
+                    btn.className = 'filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold border transition bg-terracotta-600 text-white border-terracotta-600 shadow-sm scale-[1.02]';
                 } else {
-                    btn.className = 'filter-chip min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-cream text-stone-600 border-orange-200/80 hover:border-terracotta-400';
+                    btn.className = 'filter-chip min-h-[36px] px-3 py-1 rounded-xl text-xs font-semibold border transition bg-cream text-stone-600 border-orange-200/80 hover:border-terracotta-400';
                 }
             });
         }
 
         function updateCounters() {
-            const headerCount = document.getElementById('header-count');
-            if (headerCount) headerCount.textContent = places.length;
             const filtered = getFilteredPlaces();
             const totalFiltersActive = Object.values(activeFilters).reduce((acc, arr) => acc + arr.length, 0);
 
-            const headerCountEl = document.getElementById('header-count');
-            const filteredCountEl = document.getElementById('filtered-count-text');
-            const listFilterBadge = document.getElementById('list-filter-badge');
-            if (headerCountEl) headerCountEl.textContent = places.length;
-            if (filteredCountEl) filteredCountEl.textContent = filtered.length;
-            if (listFilterBadge) listFilterBadge.textContent = totalFiltersActive;
+            document.getElementById('header-count').textContent = places.length;
+            document.getElementById('filtered-count-text').textContent = filtered.length;
+            document.getElementById('list-filter-badge').textContent = totalFiltersActive;
 
             const resetHeaderBtn = document.getElementById('btn-reset-header');
-            if (resetHeaderBtn) resetHeaderBtn.classList.toggle('hidden', totalFiltersActive === 0);
+            if (totalFiltersActive > 0) {
+                resetHeaderBtn.classList.remove('hidden');
+            } else {
+                resetHeaderBtn.classList.add('hidden');
+            }
         }
 
         /**
@@ -1613,7 +929,6 @@
             const spinText = document.getElementById('btn-spin-text');
             const spinIcon = document.getElementById('spin-icon');
 
-            // Trường hợp không có quán nào khớp bộ lọc
             if (candidates.length === 0) {
                 resultContainer.classList.remove('hidden');
                 shufflingBox.classList.add('hidden');
@@ -1623,7 +938,7 @@
                         <div class="text-2xl">😅</div>
                         <h4 class="text-sm font-extrabold text-espresso">Không tìm thấy quán nào khớp bộ lọc!</h4>
                         <p class="text-xs text-stone-600">Tiêu chí hơi khắt khe rồi, thử bỏ bớt điều kiện lọc để có nhiều lựa chọn hơn nhé.</p>
-                        <button onclick="resetAllFilters()" class="min-h-[40px] px-4 py-2 rounded-xl bg-terracotta-600 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                        <button type="button" onclick="resetAllFilters()" class="min-h-[40px] px-4 py-2 rounded-xl bg-terracotta-600 text-white text-xs font-bold shadow-sm active:scale-95 transition">
                             Nới lỏng bộ lọc ngay
                         </button>
                     </div>
@@ -1631,7 +946,6 @@
                 return;
             }
 
-            // Bắt đầu hiệu ứng xáo trộn 1000ms
             isSpinning = true;
             spinBtn.disabled = true;
             spinBtn.classList.add('opacity-85');
@@ -1646,15 +960,12 @@
             const shufDish = document.getElementById('shuffling-dish');
 
             let tick = 0;
-            const intervalMs = 75;
-            const totalDuration = 1000;
-
             const shuffleInterval = setInterval(() => {
                 const tempPlace = candidates[tick % candidates.length];
                 shufName.textContent = tempPlace.name;
                 shufDish.textContent = tempPlace.signatureDish;
                 tick++;
-            }, intervalMs);
+            }, 75);
 
             setTimeout(() => {
                 clearInterval(shuffleInterval);
@@ -1664,7 +975,6 @@
                 spinText.textContent = 'CHỐT GIÚP TÔI!';
                 spinIcon.classList.remove('animate-spin');
 
-                // Chọn ngẫu nhiên 1 quán (tránh lặp lại quán vừa chọn nếu có > 1 lựa chọn)
                 let pool = candidates;
                 if (candidates.length > 1 && currentWinnerId) {
                     pool = candidates.filter(p => p.id !== currentWinnerId);
@@ -1675,7 +985,7 @@
                 shufflingBox.classList.add('hidden');
                 renderWinnerCard(chosen);
                 winnerCard.classList.remove('hidden');
-            }, totalDuration);
+            }, 1000);
         }
 
         function renderWinnerCard(place) {
@@ -1688,20 +998,20 @@
                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-terracotta-600 text-white text-[11px] font-bold">
                             🎉 CHỐT KÈO NÀY NHÉ!
                         </span>
-                        <button onclick="toggleFavorite('${place.id}', true)" class="w-9 h-9 rounded-xl bg-white shadow-xs border border-orange-100 flex items-center justify-center text-base active:scale-90 transition" title="Yêu thích">
+                        <button type="button" onclick="toggleFavorite('${place.id}', true)" class="w-9 h-9 rounded-xl bg-white shadow-xs border border-orange-100 flex items-center justify-center text-base active:scale-90 transition" title="Yêu thích">
                             ${place.isFavorite ? '❤️' : '🤍'}
                         </button>
                     </div>
 
                     <h3 class="text-lg font-extrabold text-espresso leading-snug">${escapeHTML(place.name)}</h3>
-                    
+
                     <p class="text-xs font-medium text-stone-600 flex items-start gap-1.5 mt-1">
                         <span class="shrink-0">📍</span>
                         <span>${escapeHTML(place.area)}</span>
                     </p>
 
                     <div class="mt-2.5 p-2.5 rounded-xl bg-white/90 border border-orange-100">
-                        <span class="text-[11px] font-semibold text-stone-400 uppercase block">Món tủ nhất định phải thử</span>
+                        <span class="text-[11px] font-semibold text-stone-400 uppercase block">Món tủ &amp; ghi chú</span>
                         <span class="text-xs font-bold text-terracotta-700">🍽️ ${escapeHTML(place.signatureDish)}</span>
                     </div>
 
@@ -1712,9 +1022,8 @@
                         <span class="px-2.5 py-1 rounded-lg bg-white text-espresso text-[11px] font-semibold border border-orange-100">👥 ${escapeHTML(companionsText)}</span>
                     </div>
 
-                    <!-- Nút hành động: Mở Google Maps & Đổi quán khác -->
                     <div class="grid grid-cols-2 gap-2.5 mt-4">
-                        <button onclick="startRandomPick()" class="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-orange-50 text-espresso border border-orange-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                        <button type="button" onclick="startRandomPick()" class="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-orange-50 text-espresso border border-orange-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
                             🔄 Đổi quán khác
                         </button>
                         <a href="${place.mapsUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
@@ -1757,11 +1066,7 @@
 
         function renderPlacesList() {
             const container = document.getElementById('places-list-container');
-            if (!container) return;
-            const searchEl = document.getElementById('search-input');
-            const searchInput = searchEl ? searchEl.value.trim().toLowerCase() : '';
-            const totalEl = document.getElementById('list-total-count');
-            if (totalEl) totalEl.textContent = places.length;
+            const searchInput = document.getElementById('search-input').value.trim().toLowerCase();
 
             let baseList = listViewState.applySmartFilter ? getFilteredPlaces() : [...places];
 
@@ -1803,12 +1108,11 @@
                                 <p class="text-xs text-stone-500 mt-0.5">📍 ${escapeHTML(place.area)}</p>
                             </div>
 
-                            <!-- Nút Yêu thích & Xóa -->
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button onclick="toggleFavorite('${place.id}')" class="w-10 h-10 rounded-xl bg-cream hover:bg-orange-50 border border-orange-100 flex items-center justify-center text-base transition active:scale-90" aria-label="Yêu thích">
+                                <button type="button" onclick="toggleFavorite('${place.id}')" class="w-10 h-10 rounded-xl bg-cream hover:bg-orange-50 border border-orange-100 flex items-center justify-center text-base transition active:scale-90" aria-label="Yêu thích">
                                     ${place.isFavorite ? '❤️' : '🤍'}
                                 </button>
-                                <button onclick="confirmDeletePlace('${place.id}', '${escapeHTML(place.name).replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-cream hover:bg-red-50 text-stone-400 hover:text-red-500 border border-orange-100 flex items-center justify-center transition active:scale-90" aria-label="Xóa quán">
+                                <button type="button" onclick="confirmDeletePlace('${place.id}', '${escapeHTML(place.name).replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-cream hover:bg-red-50 text-stone-400 hover:text-red-500 border border-orange-100 flex items-center justify-center transition active:scale-90" aria-label="Xóa quán">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
                                     </svg>
@@ -1867,16 +1171,15 @@
             const name = document.getElementById('input-name').value.trim();
             const area = document.getElementById('input-area').value.trim();
             const signatureDish = document.getElementById('input-dish').value.trim();
-            const price = document.querySelector('input[name="price"]:checked')?.value || '<50k';
-            const category = document.querySelector('input[name="category"]:checked')?.value || 'Ăn no';
-            const weather = document.querySelector('input[name="weather"]:checked')?.value || 'Mọi thời tiết';
+            const price = document.querySelector('input[name="price"]:checked').value;
+            const category = document.querySelector('input[name="category"]:checked').value;
+            const weather = document.querySelector('input[name="weather"]:checked').value;
             const customMaps = document.getElementById('input-maps').value.trim();
 
             const companionNodes = document.querySelectorAll('input[name="companion"]:checked');
             let companions = Array.from(companionNodes).map(n => n.value);
             if (companions.length === 0) companions = ['Một mình', 'Nhóm bạn'];
 
-            // Tự động tạo link tìm kiếm Google Maps nếu để trống
             const mapsUrl = customMaps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' ' + area + ' Hà Nội')}`;
 
             const newPlace = {
@@ -1936,13 +1239,11 @@
                         throw new Error('Dữ liệu không hợp lệ');
                     }
 
-                    // Kiểm tra cấu trúc cơ bản của từng item
                     const validItems = imported.filter(item => item && typeof item.name === 'string' && typeof item.area === 'string');
                     if (validItems.length === 0) {
                         throw new Error('Không tìm thấy thông tin quán hợp lệ');
                     }
 
-                    // Chuẩn hóa dữ liệu trước khi lưu
                     places = validItems.map((item, index) => ({
                         id: item.id || `imported-${Date.now()}-${index}`,
                         name: item.name,
@@ -1970,13 +1271,13 @@
 
         function openRestoreDefaultsModal() {
             openCustomModal(
-                'Khôi phục 100 quán mẫu Hà Nội?',
-                'Danh sách hiện tại sẽ được thay thế bằng bộ dữ liệu 100 địa điểm ăn uống tham khảo tại Hà Nội.',
+                'Khôi phục 200 quán mẫu Hà Nội?',
+                'Danh sách hiện tại sẽ được thay thế bằng 200 quán ăn, quán bản địa & cafe khắp 15 khu vực Hà Nội.',
                 () => {
                     places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
                     savePlaces();
                     renderPlacesList();
-                    showToast('✨ Đã khôi phục 100 quán mẫu Hà Nội!');
+                    showToast('✨ Đã khôi phục 200 quán mẫu Hà Nội!');
                 }
             );
         }
@@ -1991,7 +1292,6 @@
             tabs.forEach(t => {
                 const section = document.getElementById(`tab-${t}`);
                 const navBtn = document.getElementById(`nav-${t}`);
-                if (!section || !navBtn) return;
                 if (t === tabName) {
                     section.classList.remove('hidden');
                     navBtn.classList.remove('text-stone-400', 'font-medium');
@@ -2009,7 +1309,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Custom Modal Handler
         let modalCallback = null;
         function openCustomModal(title, desc, onConfirm) {
             document.getElementById('modal-title').textContent = title;
@@ -2030,7 +1329,6 @@
             closeCustomModal();
         });
 
-        // Toast Notification Handler
         let toastTimer = null;
         function showToast(message) {
             const box = document.getElementById('toast-box');
@@ -2047,7 +1345,6 @@
             }, 2600);
         }
 
-        // Chống XSS khi render chuỗi người dùng nhập
         function escapeHTML(str) {
             if (!str) return '';
             return String(str)
@@ -2058,14 +1355,11 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // Khởi chạy ứng dụng khi tải trang
         window.addEventListener('DOMContentLoaded', () => {
             loadPlaces();
             updateFilterChipsUI();
             updateCounters();
             renderPlacesList();
-            const count = document.getElementById('header-count');
-            if (count) count.textContent = places.length;
         });
     </script>
 </body>
