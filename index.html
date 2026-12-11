@@ -292,7 +292,7 @@
 
                     <div class="pt-2 border-t border-stone-100 text-center">
                         <button onclick="openRestoreDefaultsModal()" class="text-xs font-medium text-stone-400 hover:text-terracotta-600 underline transition">
-                            Khôi phục 10 quán mẫu Hà Nội mặc định
+                            Nạp lại 50 quán mẫu Hà Nội mặc định
                         </button>
                     </div>
                 </div>
@@ -546,12 +546,13 @@
 
         /**
          * ============================================================================
-         * 2. DỮ LIỆU MẪU 10 QUÁN ĐẶC TRƯNG TẠI HÀ NỘI & QUẢN LÝ LOCALSTORAGE
+         * 2. DỮ LIỆU MẪU 50 QUÁN ĐẶC TRƯNG TẠI HÀ NỘI & QUẢN LÝ LOCALSTORAGE
          * ============================================================================
          */
-        const STORAGE_KEY = 'hom_nay_an_gi_v1';
+        const STORAGE_KEY = 'hom_nay_an_gi_v2';
 
         const DEFAULT_PLACES = [
+            // --- 10 QUÁN BAN ĐẦU ---
             {
                 id: 'hn-1',
                 name: 'Bún Chả Hàng Quạt',
@@ -670,6 +671,497 @@
                 weather: 'Trời nóng',
                 companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
                 mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+B%E1%BB%91n+M%C3%B9a+4+H%C3%A0ng+C%C3%A2n+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+
+            // --- 40 QUÁN MỚI ĐA DẠNG HÀ NỘI ---
+            // Nhóm Phở / Bún / Miến / Xôi
+            {
+                id: 'hn-11',
+                name: 'Phở Gia Truyền Bát Đàn',
+                area: '49 Bát Đàn, Hoàn Kiếm',
+                signatureDish: 'Phở tái nạm nước dùng trong đậm vị truyền thống',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+Gia+Truy%E1%BB%81n+49+B%C3%A1t+%C4%90%C3%A0n+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-12',
+                name: 'Phở Thìn Lò Đúc',
+                area: '13 Lò Đúc, Hai Bà Trưng',
+                signatureDish: 'Phở tái lăn xào lửa lớn ngập hành lá thơm nức',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+Th%C3%ACn+13+L%C3%B2+%C4%90%C3%BAc+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-13',
+                name: 'Bún Chả Hương Liên (Bún Chả Obama)',
+                area: '24 Lê Văn Hưu, Hai Bà Trưng',
+                signatureDish: 'Combo bún chả đặc biệt, nem hải sản & bia Hà Nội',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ch%E1%BA%A3+H%C6%B0%C6%A1ng+Li%C3%AAn+24+L%C3%AA+V%C4%83n+H%C6%B0u+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-14',
+                name: 'Bún Riêu Bề Bề Hàng Lược',
+                area: '14 Hàng Lược, Hoàn Kiếm',
+                signatureDish: 'Bún riêu cua đồng, bề bề bóc nõn, giò tai & đậu rán',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Ri%C3%AAu+B%E1%BB%81+B%E1%BB%81+H%C3%A0ng+L%C6%B0%E1%BB%A3c+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-15',
+                name: 'Bún Cá Sâm Cây Si',
+                area: '5 Ngõ Trung Yên, Hoàn Kiếm',
+                signatureDish: 'Bún cá rô đồng chiên giòn & chả cá cuốn thịt',
+                price: '<50k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+C%C3%A1+S%C3%A2m+C%C3%A2y+Si+Ng%C3%B5+Trung+Y%C3%AAn+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-16',
+                name: 'Miến Lươn Đông Thịnh',
+                area: '87 Hàng Điếu, Hoàn Kiếm',
+                signatureDish: 'Miến lươn trộn giòn tan, cháo lươn & súp lươn nóng',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Hẹn hò'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mi%E1%BA%BFn+L%C6%B0%C6%A1n+%C4%90%C3%B4ng+Th%E1%BB%8Bnh+87+H%C3%A0ng+%C4%90i%E1%BA%BFu+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-17',
+                name: 'Phở Cuốn Hưng Bền Ngũ Xã',
+                area: '118 Trấn Vũ, Ba Đình',
+                signatureDish: 'Phở cuốn thịt bò rau thơm, phở chiên phồng & ngô chiên',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời nóng',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F+Cu%E1%BB%91n+H%C6%B0ng+B%E1%BB%81n+Ng%C5%A9+X%C3%A3+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-18',
+                name: 'Bún Bò Nam Bộ Bách Phương',
+                area: '67 Hàng Điếu, Hoàn Kiếm',
+                signatureDish: 'Bún bò xào hành phi, lạc rang & nước mắm chua ngọt',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời nóng',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+B%C3%B2+Nam+B%E1%BB%99+B%C3%A1ch+Ph%C6%B0%C6%A1ng+67+H%C3%A0ng+%C4%90i%E1%BA%BFu+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-19',
+                name: 'Bún Thang Bà Đức',
+                area: '48 Cầu Gỗ, Hoàn Kiếm',
+                signatureDish: 'Bún thang 20 nguyên liệu, trứng tráng mỏng & mắm tôm',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Hẹn hò'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%BAn+Thang+B%C3%A0+%C4%90%E1%BB%A9c+48+C%E1%BA%A7u+G%E1%BB%97+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-20',
+                name: 'Xôi Yến Nguyễn Hữu Huân',
+                area: '35B Nguyễn Hữu Huân, Hoàn Kiếm',
+                signatureDish: 'Xôi xéo thập cẩm gà xé, thịt kho tàu, chả & pate',
+                price: '<50k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=X%C3%B4i+Y%E1%BA%BFn+35B+Nguy%E1%BB%85n+H%E1%BB%AFu+Hu%C3%A2n+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+
+            // Nhóm Ăn vặt / Đồ ngọt / Quà chiều
+            {
+                id: 'hn-21',
+                name: 'Bánh Mì 25 Phố Cổ',
+                area: '25 Hàng Cá, Hoàn Kiếm',
+                signatureDish: 'Bánh mì bò nướng phô mai & bánh mì pate truyền thống',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+M%C3%AC+25+H%C3%A0ng+C%C3%A1+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-22',
+                name: 'Bánh Giò Cô Béo Thụy Khuê',
+                area: '3 Thụy Khuê, Tây Hồ',
+                signatureDish: 'Bánh giò nóng hổi ăn kèm giò lụa, chả cốm & nem chua',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+Gi%C3%B2+3+Th%E1%BB%A5y+Khu%C3%AA+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-23',
+                name: 'Nộm Bò Khô Long Vi Dung',
+                area: '23 Hồ Hoàn Kiếm, Hoàn Kiếm',
+                signatureDish: 'Nộm bò khô đu đủ giòn, bánh bột lọc & nem cuốn',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời nóng',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%E1%BB%99m+Long+Vi+Dung+23+H%E1%BB%93+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-24',
+                name: 'Kem Tràng Tiền',
+                area: '35 Tràng Tiền, Hoàn Kiếm',
+                signatureDish: 'Kem cốm, kem đậu xanh & kem ốc quế vani huyền thoại',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời nóng',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kem+Tr%C3%A0ng+Ti%E1%BB%81n+35+Tr%C3%A0ng+Ti%E1%BB%81n+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-25',
+                name: 'Bánh Tôm Hồ Tây',
+                area: '1 Thanh Niên, Tây Hồ',
+                signatureDish: 'Bánh tôm chiên giòn rụm cuốn rau sống nước chấm chua ngọt',
+                price: '50k-150k',
+                category: 'Ăn vặt',
+                weather: 'Mọi thời tiết',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+T%C3%B4m+H%E1%BB%93+T%C3%A2y+1+Thanh+Ni%C3%AAn+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-26',
+                name: 'Tào Phớ Nê',
+                area: '142 Đội Cấn, Ba Đình',
+                signatureDish: 'Tào phớ caramen trân châu đường đen & thạch găng',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời nóng',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=T%C3%A0o+Ph%E1%BB%9B+N%C3%AA+%C4%90%E1%BB%99i+C%E1%BA%A5n+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-27',
+                name: 'Bánh Cuốn Bà Hoành',
+                area: '66 Tô Hiến Thành, Hai Bà Trưng',
+                signatureDish: 'Bánh cuốn Thanh Trì tráng mỏng ăn kèm chả quế & thịt nướng',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+Cu%E1%BB%91n+B%C3%A0+Ho%C3%A0nh+66+T%C3%B4+Hi%E1%BA%BFn+Th%C3%A0nh+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-28',
+                name: 'Nem Chua Rán Ngõ Tạm Thương',
+                area: '36 Ngõ Tạm Thương, Hoàn Kiếm',
+                signatureDish: 'Nem chua rán giòn vỏ mềm trong, khoai tây chiên & xoài dầm',
+                price: '50k-150k',
+                category: 'Ăn vặt',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Nem+Chua+R%C3%A1n+Ng%C3%B5+T%E1%BA%A1m+Th%C6%B0%C6%A1ng+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-29',
+                name: 'Bánh Đúc Nóng Lê Ngọc Hân',
+                area: '8 Ngõ 8B Lê Ngọc Hân, Hai Bà Trưng',
+                signatureDish: 'Bánh đúc nóng dẻo quánh ngập thịt băm mộc nhĩ & hành phi',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Hẹn hò'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%A1nh+%C4%90%C3%BAc+N%C3%B3ng+L%C3%AA+Ng%E1%BB%8Dc+H%C3%A2n+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-30',
+                name: 'Chè Sầu Liên & Sữa Chua Nếp Cẩm',
+                area: '67 Hàng Cót, Hoàn Kiếm',
+                signatureDish: 'Chè Thái sầu riêng béo ngậy & sữa chua mít nếp cẩm',
+                price: '<50k',
+                category: 'Ăn vặt',
+                weather: 'Trời nóng',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%C3%A8+S%E1%BA%A7u+Li%C3%AAn+67+H%C3%A0ng+C%C3%B3t+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+
+            // Nhóm Lẩu / Nướng / Nhậu / Tụ tập
+            {
+                id: 'hn-31',
+                name: 'Lẩu Wang - Vua Buffet Lẩu',
+                area: '134 Trần Đại Nghĩa, Hai Bà Trưng',
+                signatureDish: 'Buffet lẩu 5 vị nước dùng, ba chỉ bò Mỹ & hải sản tươi',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+Wang+134+Tr%E1%BA%A7n+%C4%90%E1%BA%A1i+Ngh%C4%A9a+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-32',
+                name: 'Lẩu Ếch Bốp Bin',
+                area: '88 Ngõ 165 Thái Hà, Đống Đa',
+                signatureDish: 'Lẩu ếch măng cay đậm đà, ếch rang muối & da ếch chiên giòn',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+%E1%BA%BEch+B%E1%BB%91p+Bin+Th%C3%A1i+H%C3%A0+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-33',
+                name: 'Lẩu Riêu Cua Bắp Bò Phó Đức Chính',
+                area: '66 Phó Đức Chính, Ba Đình',
+                signatureDish: 'Lẩu riêu cua gạch béo ngậy, bắp bò hoa, sườn sụn & giò tai',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+Ri%C3%AAu+Cua+Ph%C3%B3+%C4%90%E1%BB%A9c+Ch%C3%ADnh+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-34',
+                name: 'Nầm Bò Nướng Gầm Cầu',
+                area: '20B Gầm Cầu, Hoàn Kiếm',
+                signatureDish: 'Nầm lợn giòn sần sật, ba chỉ bò ướp sốt nướng chảo gang',
+                price: '50k-150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%E1%BA%A7m+B%C3%B2+N%C6%B0%E1%BB%9Bng+G%E1%BA%A7m+C%E1%BA%A7u+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-35',
+                name: 'Lẩu Gà Lá É Thắng Béo',
+                area: '111E7 Thái Thịnh, Đống Đa',
+                signatureDish: 'Lẩu gà ta lá é Phú Yên thanh ngọt cay nhẹ kèm măng tươi',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+G%C3%A0+L%C3%A1+%C3%89+Th%E1%BA%AFng+B%C3%A9o+Th%C3%A1i+Th%E1%BB%8Bnh+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-36',
+                name: 'Bò Nhúng Dấm 555',
+                area: '56 Trung Hòa, Cầu Giấy',
+                signatureDish: 'Bò nhúng dấm cuốn bánh tráng rau sống, gầu bò & gân bò giòn',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Mọi thời tiết',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%B2+Nh%C3%BAng+D%E1%BA%A5m+555+Trung+H%C3%B2a+C%E1%BA%A7u+Gi%E1%BA%A5y+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-37',
+                name: 'Lẩu Nấm Gia Khánh',
+                area: '28 Tây Sơn, Đống Đa',
+                signatureDish: 'Lẩu nấm thiên nhiên thanh đạm, canh nấm bổ dưỡng & nem nấm',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Mọi thời tiết',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=L%E1%BA%A9u+N%E1%BA%A5m+Gia+Kh%C3%A1nh+28+T%C3%A2y+S%C6%A1n+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-38',
+                name: 'Yakimono - Nướng Nhật Bản',
+                area: '98 Lê Trọng Tấn, Thanh Xuân',
+                signatureDish: 'Buffet thịt nướng Nhật Bản, ba chỉ bò sốt Tare & bạch tuộc nướng',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Mọi thời tiết',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yakimono+98+L%C3%AA+Tr%E1%BB%8Dng+T%E1%BA%A5n+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-39',
+                name: 'Ốc Chị Lệ Cửa Bắc',
+                area: '88 Cửa Bắc, Ba Đình',
+                signatureDish: 'Ốc hương sốt trứng muối, ngao hấp thái & cút lộn xào me',
+                price: '50k-150k',
+                category: 'Ăn vặt',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%E1%BB%90c+Ch%E1%BB%8B+L%E1%BB%87+88+C%E1%BB%ADa+B%E1%BA%AFc+Ba+%C4%90%C3%ACnh+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-40',
+                name: 'Nướng Ngói Yên Phụ',
+                area: '142 Yên Phụ, Tây Hồ',
+                signatureDish: 'Bò tảng nướng ngói sốt tiêu đen, nầm nướng & rau củ nướng',
+                price: '>150k',
+                category: 'Lẩu/Nướng',
+                weather: 'Trời lạnh',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=N%C6%B0%E1%BB%9Bng+Ng%C3%B3i+Y%C3%AAn+Ph%E1%BB%A5+T%C3%A2y+H%E1%BB%93+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+
+            // Nhóm Cơm / Món ngon hẹn hò & văn phòng
+            {
+                id: 'hn-41',
+                name: 'Cơm Tấm Ali',
+                area: '304 Kim Ngưu, Hai Bà Trưng',
+                signatureDish: 'Cơm tấm sườn cốt lết nướng mật ong, bì chả & trứng ốp la',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+T%E1%BA%A5m+Ali+304+Kim+Ng%C6%B0u+Hai+B%C3%A0+Tr%C6%B0ng+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-42',
+                name: 'Cơm Niêu Singapore Kombo',
+                area: '60 Lê Văn Thiêm, Thanh Xuân',
+                signatureDish: 'Cơm niêu bò nướng sốt tiêu đen cháy cạnh giòn rụm',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Ni%C3%AAu+Kombo+60+L%C3%AA+V%C4%83n+Thi%C3%AAm+Thanh+Xu%C3%A2n+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-43',
+                name: 'Pizza 4P\'s Tràng Tiền',
+                area: '43 Tràng Tiền, Hoàn Kiếm',
+                signatureDish: 'Pizza 4 loại phô mai Burrata tự làm & Mì Ý cua sốt kem',
+                price: '>150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pizza+4P%27s+43+Tr%C3%A0ng+Ti%E1%BB%81n+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-44',
+                name: 'Mì Ý SpaghettiBox',
+                area: '49 Ngõ 298 Tây Sơn, Đống Đa',
+                signatureDish: 'Mì Ý sốt bò bằm bỏ lò phô mai kéo sợi & cánh gà chiên',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=SpaghettiBox+T%C3%A2y+S%C6%A1n+%C4%90%E1%BB%91ng+%C4%90a+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-45',
+                name: 'Chả Cá Thăng Long',
+                area: '6B Đường Thành, Hoàn Kiếm',
+                signatureDish: 'Chả cá lăng nướng thì là hành hoa ăn cùng bún & mắm tôm',
+                price: '>150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ch%E1%BA%A3+C%C3%A1+Th%C4%83ng+Long+6B+%C4%90%C6%B0%E1%BB%9Dng+Th%C3%A0nh+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-46',
+                name: 'Bò Bít Tết Ngọc Hiếu',
+                area: '52 Lê Ngọc Hân, Hai Bà Trưng',
+                signatureDish: 'Bít tết truyền thống chảo gang kèm pate, trứng ốp & bánh mì',
+                price: '50k-150k',
+                category: 'Ăn no',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B%C3%B2+B%C3%ADt+T%E1%BA%BFt+Ng%E1%BB%8Dc+Hi%E1%BA%BFu+52+L%C3%AA+Ng%E1%BB%8Dc+H%C3%A2n+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+
+            // Nhóm Cafe / Trà / Chill
+            {
+                id: 'hn-47',
+                name: 'Cafe Giảng - Cà Phê Trứng',
+                area: '39 Nguyễn Hữu Huân, Hoàn Kiếm',
+                signatureDish: 'Cà phê trứng nóng đánh bông mịn & ca cao trứng',
+                price: '<50k',
+                category: 'Cafe',
+                weather: 'Trời lạnh',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+Gi%E1%BA%A3ng+39+Nguy%E1%BB%85n+H%E1%BB%AFu+Hu%C3%A2n+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: true
+            },
+            {
+                id: 'hn-48',
+                name: 'Cafe Đinh View Hồ Gươm',
+                area: '13 Đinh Tiên Hoàng, Hoàn Kiếm',
+                signatureDish: 'Cà phê trứng truyền thống & trà chanh ban công nhìn ra hồ',
+                price: '<50k',
+                category: 'Cafe',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+%C4%90inh+13+%C4%90inh+Ti%C3%AAn+Ho%C3%A0ng+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-49',
+                name: 'Xofa Café & Bistro (Mở 24/7)',
+                area: '14 Tống Duy Tân, Hoàn Kiếm',
+                signatureDish: 'Cà phê cốt dừa, trà đào cam sả & đồ ăn đêm kiểu Âu',
+                price: '50k-150k',
+                category: 'Cafe',
+                weather: 'Mọi thời tiết',
+                companion: ['Một mình', 'Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Xofa+Cafe+14+T%E1%BB%91ng+Duy+T%C3%A2n+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+                isFavorite: false
+            },
+            {
+                id: 'hn-50',
+                name: 'Serein Cafe & Lounge (View Cầu Long Biên)',
+                area: '16 Tập thể Ga Long Biên, Hoàn Kiếm',
+                signatureDish: 'Cà phê muối, mojito & góc chụp ảnh ôm trọn cầu Long Biên',
+                price: '50k-150k',
+                category: 'Cafe',
+                weather: 'Trời nóng',
+                companion: ['Hẹn hò', 'Nhóm bạn'],
+                mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Serein+Cafe+16+T%E1%BA%ADp+th%E1%BB%83+Ga+Long+Bi%C3%AAn+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
                 isFavorite: false
             }
         ];
@@ -1178,13 +1670,13 @@
 
         function openRestoreDefaultsModal() {
             openCustomModal(
-                'Khôi phục 10 quán mẫu Hà Nội?',
-                'Danh sách hiện tại sẽ được thay thế bằng 10 quán mặc định ban đầu.',
+                'Nạp lại 50 quán mẫu Hà Nội?',
+                'Danh sách hiện tại sẽ được cập nhật thành 50 quán mặc định đa dạng tại Hà Nội.',
                 () => {
                     places = JSON.parse(JSON.stringify(DEFAULT_PLACES));
                     savePlaces();
                     renderPlacesList();
-                    showToast('✨ Đã khôi phục 10 quán mẫu Hà Nội!');
+                    showToast('✨ Đã nạp 50 quán mẫu Hà Nội!');
                 }
             );
         }
