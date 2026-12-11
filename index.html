@@ -18,10 +18,10 @@
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23D95D39'/%3E%3Ccircle cx='256' cy='272' r='145' fill='%23FFFBF5'/%3E%3Cpath d='M130 272c0 69.6 56.4 126 126 126s126-56.4 126-126H130z' fill='%23F59E0B'/%3E%3Cpath d='M195 140c0-25 18-35 18-60M256 125c0-25 18-35 18-60M317 140c0-25 18-35 18-60' stroke='%23FFFBF5' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <link rel="manifest" id="pwa-manifest">
 
-    <!-- Google Fonts: Be Vietnam Pro -->
+    <!-- Google Fonts: Montserrat (Vietnamese support) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,7 +30,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                        sans: ['Montserrat', 'sans-serif'],
                     },
                     colors: {
                         cream: '#FFFBF5',
@@ -97,7 +97,7 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
         /* Giao diện mới: chữ Việt rõ, nền dịu, thẻ bo tròn và tương tác mượt */
-        body { font-family: 'Be Vietnam Pro', sans-serif; background: #f4f1ec; }
+        body { font-family: 'Montserrat', sans-serif; background: #f3ece1; }
         #app { max-width: 480px; background: #faf8f4; }
         button, input, a { -webkit-tap-highlight-color: transparent; }
         .nav-btn { transition: color .2s ease, transform .2s ease; }
@@ -105,6 +105,58 @@
         article, #tab-list > div, #tab-add form { box-shadow: 0 8px 28px rgba(42, 32, 24, .055); }
         input:focus { box-shadow: 0 0 0 3px rgba(217, 93, 57, .12); }
         #tab-list, #tab-add { padding-bottom: 1.5rem; }
+
+        /* Warm Minimal: nền kem ấm, cam đất và bề mặt mềm mại */
+        :root { color-scheme: light; }
+        body { font-family: 'Montserrat', sans-serif; }
+        #app { background: #faf8f4; }
+        button, input, select, textarea { font-family: inherit; }
+        .theme-toggle { box-shadow: 0 3px 10px rgba(82, 54, 35, .06); }
+
+        /* Dark mode: giữ nguyên bố cục và màu nhấn cam đất */
+        html.dark-mode { color-scheme: dark; }
+        html.dark-mode body { background: #171513 !important; color: #f5eee7; }
+        html.dark-mode #app { background: #211e1b !important; color: #f5eee7; }
+        html.dark-mode header,
+        html.dark-mode nav { background: rgba(37, 33, 29, .96) !important; border-color: #40362f !important; }
+        html.dark-mode [class~="bg-white"],
+        html.dark-mode [class*="bg-white/"],
+        html.dark-mode [class~="bg-cream"],
+        html.dark-mode [class*="bg-cream/"] { background-color: #2b2622 !important; }
+        html.dark-mode [class~="bg-stone-50"],
+        html.dark-mode [class~="bg-stone-100"],
+        html.dark-mode [class~="bg-orange-50"],
+        html.dark-mode [class~="bg-amber-50"] { background-color: #342d27 !important; }
+        html.dark-mode [class*="border-orange-"],
+        html.dark-mode [class*="border-stone-"],
+        html.dark-mode [class*="border-amber-"] { border-color: #4a3d33 !important; }
+        html.dark-mode [class~="text-espresso"],
+        html.dark-mode [class*="text-stone-600"],
+        html.dark-mode [class*="text-stone-700"],
+        html.dark-mode [class*="text-stone-800"] { color: #f3e9df !important; }
+        html.dark-mode [class*="text-stone-400"],
+        html.dark-mode [class*="text-stone-500"] { color: #b8aaa0 !important; }
+        html.dark-mode [class*="text-amber-8"],
+        html.dark-mode [class*="text-amber-9"] { color: #f4c77d !important; }
+        html.dark-mode input,
+        html.dark-mode select,
+        html.dark-mode textarea { background-color: #292420 !important; color: #f5eee7 !important; border-color: #514238 !important; }
+        html.dark-mode input::placeholder,
+        html.dark-mode textarea::placeholder { color: #a99a8e !important; }
+        html.dark-mode article,
+        html.dark-mode #tab-recommend .rounded-3xl,
+        html.dark-mode #tab-list .rounded-2xl,
+        html.dark-mode #tab-add form { box-shadow: 0 8px 28px rgba(0, 0, 0, .18); }
+        html.dark-mode #custom-modal > div { background: #2b2622 !important; }
+        html.dark-mode #custom-modal .bg-stone-100 { background: #403830 !important; color: #f3e9df !important; }
+        html.dark-mode #toast-content { background: #f3e9df !important; color: #29231f !important; }
+        html.dark-mode .theme-toggle { background: #3b3028 !important; color: #ffd18a !important; border-color: #66503e !important; }
+        html.dark-mode .filter-chip:not(.bg-terracotta-600) { background-color: #342d27 !important; color: #e9ddd2 !important; border-color: #514238 !important; }
+        html.dark-mode a.bg-emerald-50 { background: #173b31 !important; color: #9ce2c5 !important; }
+        html.dark-mode .bg-gradient-to-r { filter: saturate(.9) brightness(.92); }
+        @media (prefers-reduced-motion: no-preference) {
+            #app, #app * { transition-property: background-color, border-color, color, box-shadow, opacity, transform; transition-duration: .18s; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex justify-center">
@@ -130,10 +182,17 @@
                 </div>
             </div>
 
-            <!-- Nút reset nhanh bộ lọc hoặc badge trạng thái -->
-            <button onclick="resetAllFilters()" id="btn-reset-header" class="hidden text-xs font-semibold text-terracotta-600 bg-terracotta-50 hover:bg-terracotta-100 px-3 py-2 rounded-xl transition active:scale-95">
-                Xóa lọc
-            </button>
+            <!-- Điều khiển giao diện và reset bộ lọc -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="theme-toggle" onclick="toggleTheme()" aria-label="Bật chế độ tối" title="Bật chế độ tối" class="theme-toggle min-h-[40px] min-w-[40px] rounded-xl border border-orange-200 bg-white text-espresso flex items-center justify-center transition active:scale-95">
+                    <svg id="theme-toggle-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 018.5 3.5a8.5 8.5 0 1012 12z"/>
+                    </svg>
+                </button>
+                <button onclick="resetAllFilters()" id="btn-reset-header" class="hidden text-xs font-semibold text-terracotta-600 bg-terracotta-50 hover:bg-terracotta-100 px-3 py-2 rounded-xl transition active:scale-95">
+                    Xóa lọc
+                </button>
+            </div>
         </header>
 
         <!-- NỘI DUNG CÁC TAB -->
@@ -495,6 +554,42 @@
 
     <script>
         /**
+         * Chế độ sáng/tối. Lựa chọn được lưu riêng, không ảnh hưởng dữ liệu quán.
+         */
+        const THEME_STORAGE_KEY = 'hom_nay_an_gi_theme';
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark-mode', isDark);
+            const button = document.getElementById('theme-toggle');
+            const icon = document.getElementById('theme-toggle-icon');
+            if (button) {
+                const label = isDark ? 'Bật chế độ sáng' : 'Bật chế độ tối';
+                button.setAttribute('aria-label', label);
+                button.setAttribute('title', label);
+            }
+            if (icon) {
+                icon.innerHTML = isDark
+                    ? '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+                    : '<path stroke-linecap="round" stroke-linejoin="round" d="M20.5 15.5A8.5 8.5 0 018.5 3.5a8.5 8.5 0 1012 12z"/>';
+            }
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute('content', isDark ? '#211e1b' : '#D95D39');
+        }
+
+        function toggleTheme() {
+            const nextTheme = document.documentElement.classList.contains('dark-mode') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); }
+            catch (err) { console.warn('Không thể lưu giao diện:', err); }
+        }
+
+        (function initSavedTheme() {
+            try { applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light'); }
+            catch (err) { applyTheme('light'); }
+        })();
+
+        /**
          * ============================================================================
          * 1. KHỞI TẠO PWA MANIFEST ĐỘNG (DATA URI)
          * ============================================================================
@@ -526,7 +621,7 @@
 
         /**
          * ============================================================================
-         * 2. DỮ LIỆU MẪU 63 QUÁN UY TÍN TẠI HÀ NỘI (9 QUÁN/QUẬN x 7 QUẬN NỘI THÀNH)
+         * 2. DỮ LIỆU MẪU 100 ĐỊA ĐIỂM ĂN UỐNG THAM KHẢO TẠI HÀ NỘI
          * ============================================================================
          */
         const STORAGE_KEY = 'hom_nay_an_gi_v4';
@@ -1307,7 +1402,6 @@
         // 37 địa điểm bổ sung được tuyển chọn từ các danh sách đánh giá/tra cứu địa điểm Hà Nội.
         // Link bản đồ là truy vấn Google Maps để người dùng kiểm tra giờ mở cửa và đúng chi nhánh trước khi đi.
         const EXTRA_PLACES = [
-            ['Nhà Hàng Hoàng','54 Hàng Buồm, Hoàn Kiếm','Món Việt và các món đặc sản Hà Nội','50k-150k','Ăn no'],
             ['Cái Mâm Restaurant','23 Đào Duy Từ, Hoàn Kiếm','Món Việt, món nhà và món truyền thống','50k-150k','Ăn no'],
             ['May Restaurant','51 Mã Mây, Hoàn Kiếm','Món Việt truyền thống','50k-150k','Ăn no'],
             ['Phở Inn - Lê Thái Tổ','6 Lê Thái Tổ, Hoàn Kiếm','Phở bò truyền thống','50k-150k','Ăn no'],
@@ -1329,7 +1423,6 @@
             ['Phở Chay An Bình','5 Phan Huy Chú, Hoàn Kiếm','Phở chay','<50k','Ăn no'],
             ['Phở Bò Nhung Bình','69 ngõ 16/77 Định Công Hạ, Hoàng Mai','Phở bò','50k-150k','Ăn no'],
             ['Phở Linh Béo','198 Xã Đàn, Đống Đa','Phở bò','50k-150k','Ăn no'],
-            ['Phở Treo','14A Báo Khánh, Hoàn Kiếm','Phở bò','50k-150k','Ăn no'],
             ['Phở Ngọc Béo Phố Cổ','1 Tống Duy Tân, Hoàn Kiếm','Phở bò','50k-150k','Ăn no'],
             ['Bún Bò Huế Ngự Uyển','172 Phố Vọng, Hai Bà Trưng','Bún bò Huế','50k-150k','Ăn no'],
             ['Bánh Tráng Phú Cường - Cơ sở 4','100 Vũ Phạm Hàm, Cầu Giấy','Bánh tráng cuốn và món ăn vặt','50k-150k','Ăn vặt'],
